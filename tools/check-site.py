@@ -11,6 +11,13 @@ errs = []
 cats = sorted(set(w["category"] for w in W))
 for c in cats:
     if f'data-f="{c}"' not in index: errs.append(f"分类「{c}」首页无筛选按钮")
+# 1b) 深链 ?category= 的 JS 白名单也必须含每个分类（漏加则深链筛选静默失效）
+_m = re.search(r"pCat && \[([^\]]+)\]\.includes\(pCat\)", index)
+if not _m:
+    errs.append("首页 JS 找不到 pCat 分类白名单")
+else:
+    for c in cats:
+        if f"'{c}'" not in _m.group(1): errs.append(f"分类「{c}」不在首页 JS pCat 白名单，深链 ?category={c} 会失效")
 # 2) 页脚全站一致（抽查代表页）
 def foot(p):
     m = re.search(r"<footer>.*?</footer>", open(p).read(), re.S)

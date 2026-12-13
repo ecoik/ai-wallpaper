@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://images.anemy.org/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://images.anemy.org/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://images.anemy.org/pages/series-s01.html</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/wp-20.webp</image:loc><image:title>山水之间</image:title></image:image></url>
   <url><loc>https://images.anemy.org/pages/series-s02.html</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/wp-40.webp</image:loc><image:title>四季</image:title></image:image></url>
   <url><loc>https://images.anemy.org/pages/series-s03.html</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/wp-60.webp</image:loc><image:title>青花</image:title></image:image></url>
@@ -23,11 +23,12 @@
   <url><loc>https://images.anemy.org/pages/series-s19.html</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://images.anemy.org/images/desktop/calendar-2027-12.webp</image:loc><image:title>2027月历</image:title></image:image></url>
   <url><loc>https://images.anemy.org/pages/series-s20.html</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://images.anemy.org/images/square/surname-lv.webp</image:loc><image:title>姓氏头像 · 第二批</image:title></image:image></url>
   <url><loc>https://images.anemy.org/pages/series-s21.html</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/piying-snowy-village.webp</image:loc><image:title>皮影</image:title></image:image></url>
-  <url><loc>https://images.anemy.org/pages/guide.html</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://images.anemy.org/pages/about.html</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://images.anemy.org/pages/terms.html</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://images.anemy.org/pages/privacy.html</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://images.anemy.org/pages/changelog.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://images.anemy.org/pages/series-s22.html</loc><lastmod>2026-12-13</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/clay-castle-hill.webp</image:loc><image:title>黏土微缩</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/guide.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://images.anemy.org/pages/about.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://images.anemy.org/pages/terms.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://images.anemy.org/pages/privacy.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://images.anemy.org/pages/changelog.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://images.anemy.org/pages/wp-01.html</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/wp-01.webp</image:loc><image:title>晨雾青山孤松</image:title></image:image></url>
   <url><loc>https://images.anemy.org/pages/wp-02.html</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/wp-02.webp</image:loc><image:title>雪后山峦</image:title></image:image></url>
   <url><loc>https://images.anemy.org/pages/wp-03.html</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/wp-03.webp</image:loc><image:title>秋日红枫溪流</image:title></image:image></url>
@@ -420,4 +421,24 @@
   <url><loc>https://images.anemy.org/pages/wp-390.html</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/piying-arched-bridge-boat.webp</image:loc><image:title>古桥小船</image:title></image:image></url>
   <url><loc>https://images.anemy.org/pages/wp-391.html</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/piying-ginkgo-temple.webp</image:loc><image:title>银杏古寺</image:title></image:image></url>
   <url><loc>https://images.anemy.org/pages/wp-392.html</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/piying-snowy-village.webp</image:loc><image:title>雪夜村落</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-393.html</loc><lastmod>2026-12-13</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/clay-orange-cat-sunshine.webp</image:loc><image:title>橘猫晒太阳</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-394.html</loc><lastmod>2026-12-13</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/clay-panda-bamboo.webp</image:loc><image:title>熊猫抱笋</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-395.html</loc><lastmod>2026-12-13</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/clay-rabbit-carrot-house-v2.webp</image:loc><image:title>兔子胡萝卜屋</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-396.html</loc><lastmod>2026-12-13</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/clay-fox-maple-forest-v2.webp</image:loc><image:title>狐狸枫林</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-397.html</loc><lastmod>2026-12-13</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/clay-four-seasons-cottage.webp</image:loc><image:title>四季小屋</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-398.html</loc><lastmod>2026-12-13</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/clay-lighthouse-island.webp</image:loc><image:title>灯塔海岛</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-399.html</loc><lastmod>2026-12-13</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/clay-green-train.webp</image:loc><image:title>绿皮火车</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-400.html</loc><lastmod>2026-12-13</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/clay-hot-air-balloon-valley.webp</image:loc><image:title>热气球山谷</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-401.html</loc><lastmod>2026-12-13</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/clay-mushroom-forest-v2.webp</image:loc><image:title>蘑菇森林</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-402.html</loc><lastmod>2026-12-13</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/clay-snowman-village.webp</image:loc><image:title>雪人村落</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-403.html</loc><lastmod>2026-12-13</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/clay-lotus-pond-boat.webp</image:loc><image:title>荷塘小船</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-404.html</loc><lastmod>2026-12-13</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/clay-cherry-blossom-pavilion.webp</image:loc><image:title>樱花亭子</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-405.html</loc><lastmod>2026-12-13</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/clay-sunflower-field.webp</image:loc><image:title>向日葵田</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-406.html</loc><lastmod>2026-12-13</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/clay-moon-swing.webp</image:loc><image:title>月亮秋千</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-407.html</loc><lastmod>2026-12-13</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/clay-penguin-igloo.webp</image:loc><image:title>企鹅冰屋</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-408.html</loc><lastmod>2026-12-13</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/clay-sloth-rainforest.webp</image:loc><image:title>树懒雨林</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-409.html</loc><lastmod>2026-12-13</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/clay-shiba-courtyard.webp</image:loc><image:title>柴犬庭院</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-410.html</loc><lastmod>2026-12-13</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/clay-owl-book-house.webp</image:loc><image:title>猫头鹰书屋</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-411.html</loc><lastmod>2026-12-13</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/clay-whale-clouds.webp</image:loc><image:title>鲸鱼云海</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-412.html</loc><lastmod>2026-12-13</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/clay-castle-hill.webp</image:loc><image:title>城堡山丘</image:title></image:image></url>
 </urlset>
