@@ -14,7 +14,7 @@ for c in cats:
 # 2) 页脚全站一致（抽查代表页）
 def foot(p):
     m = re.search(r"<footer>.*?</footer>", open(p).read(), re.S)
-    return m.group(0).replace('href="pages/', 'href="').replace(' · <a href="/feed.xml">RSS 订阅</a>', '') if m else None
+    return m.group(0).replace('href="pages/', 'href="').replace('<a href="/feed.xml">RSS 订阅</a>', '') if m else None
 base = foot("index.html")
 for p in ["pages/about.html", "pages/guide.html", "pages/terms.html", "pages/privacy.html",
           "pages/changelog.html", "404.html", f"pages/{W[-1]['id']}.html", f"pages/series-{S[-1]['id']}.html"]:
@@ -24,7 +24,7 @@ import glob
 for p in ["index.html", "404.html"] + glob.glob("pages/*.html"):
     h = open(p).read()
     if "/assets/site.css" not in h: errs.append(f"未引共享样式: {p}")
-    for sel in ("footer{", "footer a{", ".topbar{", "a.brand{") + (() if p == "index.html" else (".eyebrow{",)):
+    for sel in ("footer{", "footer a{", ".topbar{", "a.brand{", ".eyebrow{", ".masthead", "mh-eyebrow", "mh-brand", "home-top", "home-nav", "border-radius:999px"):
         if sel in h: errs.append(f"仍内联共享样式 {sel}: {p}")
 # 3) 访客文案内部词扫描
 JARGON = ["提示词", "测试作", "试作", "pack", "seed", "种子", "cell", "Colab", "wpush", "入库"]

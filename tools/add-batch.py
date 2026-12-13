@@ -156,7 +156,31 @@ def kind_label(rec):
 SMALL_QUALITY = 78
 LICENSE_TEXT = "AI 生成 · 个人免费使用"
 
-# 详情页模板：跟首页同一套配色（宣纸底、墨色字、朱红印章色），纯静态。
+
+def top_html(current, site_name):
+    """全站顶栏（内页版）：左站名、右导航，当前页朱砂下划线。样式在 site.css。"""
+    items = [("壁纸", "../index.html"), ("系列", "../index.html#series"),
+             ("教程", "guide.html"), ("关于", "about.html")]
+    nav = "".join(f"<b>{n}</b>" if n == current else f'<a href="{u}">{n}</a>'
+                  for n, u in items)
+    return (f'<header class="top"><a class="brand" href="../index.html">'
+            f'{site_name}</a><nav class="nav">{nav}</nav></header>')
+
+
+def footer_html(site_name):
+    """全站页脚（内页版）：左对齐，样式在 site.css。首页版在 index.html。"""
+    return (f'<footer><div><b>{site_name}</b>　持续更新，每周上新 · '
+            '图片由 AI 生成，仅供个人壁纸使用</div>'
+            '<nav><a href="guide.html">设为壁纸教程</a>'
+            '<a href="about.html">关于我们</a>'
+            '<a href="terms.html">使用条款</a>'
+            '<a href="privacy.html">隐私政策</a>'
+            '<a href="https://github.com/kofwj/ai-wallpaper/issues">联系我们</a>'
+            '<a href="changelog.html">更新日志</a></nav>'
+            f'<div>© 2026 {site_name}</div></footer>')
+
+
+# 详情页模板：与首页同一套版式语言（左对齐顶栏、方按钮、无卡片），纯静态。
 DETAIL_TEMPLATE = """<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -184,61 +208,73 @@ DETAIL_TEMPLATE = """<!doctype html>
 <link rel="preload" href="/fonts/noto-serif-sc-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/noto-sans-sc-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/site.css?v=3">
+<link rel="stylesheet" href="/assets/site.css?v=4">
 <style>
-/* 与首页同一套设计语言：宣纸底 + 墨色字 + 朱红印章点缀。 */
-main{{max-width:760px;margin:0 auto;padding:36px 20px 16px}}
-h1{{font-family:var(--serif);font-weight:900;font-size:38px;line-height:1.3;letter-spacing:.05em;margin:12px 0 6px}}
-.seal{{display:inline-block;width:14px;height:14px;background:var(--seal);border-radius:3px;margin-right:14px;vertical-align:baseline}}
-.crumb{{margin:0;font-size:12.5px;letter-spacing:.1em;color:var(--faint);display:flex;gap:8px;flex-wrap:wrap}} .crumb a{{color:var(--soft)}} .crumb a:hover{{color:var(--seal)}} .crumb .here{{color:var(--ink-soft)}}
-.head{{display:flex;gap:28px;align-items:flex-end;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:26px}} .head-main{{min-width:0}} .head-act{{flex:0 0 auto;text-align:center;padding-bottom:2px}} .dl-note{{margin:10px 0 0;font-size:12px;color:var(--faint);letter-spacing:.06em}}
-.head-meta{{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}} .head-meta span{{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 13px;font-size:12.5px;color:var(--ink-soft);letter-spacing:.05em}} .head-meta span:first-child{{color:var(--seal);border-color:rgba(179,55,44,.4);background:rgba(179,55,44,.06)}}
-.story{{margin:26px 0 0;background:var(--card);border:1px solid var(--line-soft);border-left:3px solid var(--seal);border-radius:12px;padding:20px 22px}} .story .story-eyebrow{{margin:0;font-size:11px;font-weight:500;letter-spacing:.34em;color:var(--seal)}} .story p.story-text{{font-family:var(--serif);font-size:16px;line-height:2.1;color:var(--ink-soft);margin:14px 0 0}}
-figure{{margin:28px 0 0}} figure img{{width:100%;height:auto;border-radius:16px;border:1px solid var(--line-soft);box-shadow:0 20px 40px -20px rgba(31,35,39,.28);display:block}}
-.meta{{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}} .meta span{{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:12.5px;letter-spacing:.05em;color:var(--soft)}}
-.meta span:first-child{{color:var(--seal);border-color:rgba(179,55,44,.4);background:rgba(179,55,44,.06)}}
-.dl-wrap{{margin:6px 0 0}} a.dl{{display:inline-block;text-decoration:none;color:#f5f1e6;background:var(--ink);border-radius:999px;padding:13px 28px;font-size:14px;letter-spacing:.12em;transition:background .2s}} a.dl:hover{{background:var(--accent)}}
-.dl-alt{{margin:14px 0 0;font-size:13.5px;color:var(--soft)}} .dl-alt a{{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(47,75,92,.4)}} .dl-alt a:hover{{color:var(--ink)}}
-.info{{margin:30px 0 0;background:var(--card);border:1px solid var(--line-soft);border-radius:14px;overflow:hidden}} .info h2{{font-family:var(--serif);font-weight:600;font-size:17px;letter-spacing:.1em;margin:0;padding:16px 18px 0}} .info table{{width:100%;border-collapse:collapse;font-size:14px}} .info th,.info td{{padding:11px 18px;text-align:left;border-top:1px solid var(--line-soft)}} .info tr:first-child th,.info tr:first-child td{{border-top:none}} .info th{{width:96px;color:var(--faint);font-weight:500;letter-spacing:.12em;font-size:12.5px}} .info td{{color:var(--ink-soft)}}
-.copy-wrap{{margin:18px 0 0}} button.copy{{padding:10px 20px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink-soft);font-size:13.5px;letter-spacing:.08em;cursor:pointer;transition:border-color .2s,color .2s}} button.copy:hover{{border-color:var(--seal);color:var(--seal)}}
-.fav-wrap{{margin:18px 0 0}} button.fav{{padding:10px 20px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink-soft);font-size:13.5px;letter-spacing:.08em;cursor:pointer;transition:border-color .2s,color .2s}} button.fav:hover{{border-color:var(--seal);color:var(--seal)}} button.fav.on{{background:var(--seal);border-color:var(--seal);color:#fff}}
-.tags{{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:26px 0 0}} .tags-label{{font-size:12px;font-weight:500;letter-spacing:.26em;color:var(--faint)}}
-a.tag{{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:13px;letter-spacing:.05em;color:var(--ink-soft);text-decoration:none;transition:border-color .2s,color .2s}} a.tag:hover{{border-color:var(--seal);color:var(--seal)}}
-.related{{margin:44px 0 0}} .related h2{{font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:.08em;margin:0 0 2px}} .rel-sub{{margin:0 0 16px;font-size:13px;letter-spacing:.06em;color:var(--soft)}}
-.rel-grid{{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}} a.rel-card{{display:block;background:var(--card);border:1px solid var(--line-soft);border-radius:14px;overflow:hidden;text-decoration:none;transition:transform .3s,box-shadow .3s}} a.rel-card:hover{{transform:translateY(-3px);box-shadow:var(--shadow)}} .rel-card img{{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#ece5cf}} .rel-card span{{display:block;padding:10px 12px;font-size:13.5px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
-nav{{display:flex;justify-content:space-between;gap:12px;margin-top:44px;padding-top:24px;border-top:1px solid var(--line)}} nav a{{color:var(--accent);text-decoration:none;font-size:14px;letter-spacing:.06em;border:1px solid var(--line);border-radius:999px;padding:9px 18px;transition:border-color .2s,color .2s}} nav a:hover{{border-color:var(--ink);color:var(--ink)}}
-
-@media(max-width:600px){{h1{{font-size:28px}} main{{padding-top:28px}} .rel-grid{{grid-template-columns:repeat(2,1fr)}} .head{{flex-direction:column;align-items:flex-start;gap:18px}} .head-act{{text-align:left}}}}
-</style>{extra_style}
+main{{max-width:1180px;margin:0 auto;padding:0 28px}}
+.detail{{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:52px;padding:30px 0 8px;align-items:start}}
+.detail.square{{grid-template-columns:minmax(0,520px) minmax(0,1fr)}}
+.detail.wide{{grid-template-columns:1fr;gap:30px}}
+.detail.wide .pic{{max-width:980px}}
+.detail.wide .info{{position:static;max-width:760px}}
+.pic{{margin:0}} .pic img{{width:100%;height:auto;display:block;border-radius:3px}}
+.pic figcaption{{margin-top:10px;font-size:13px;color:var(--soft);display:flex;justify-content:space-between;gap:12px}}
+.info{{position:sticky;top:28px}}
+h1{{font-family:var(--serif);font-weight:900;font-size:44px;line-height:1.25;letter-spacing:.04em;margin:10px 0 0}}
+.cap{{margin:14px 0 0;font-size:16px;color:var(--ink-soft)}}
+.meta-line{{margin:8px 0 0;font-size:13px;color:var(--soft)}}
+.actions{{display:flex;gap:20px;align-items:center;margin-top:26px;flex-wrap:wrap}}
+button.fav{{padding:11px 22px;border:1px solid var(--ink);background:transparent;color:var(--ink);font-size:14px;letter-spacing:.08em;cursor:pointer;font-family:var(--sans)}}
+button.fav:hover{{border-color:var(--seal);color:var(--seal)}}
+button.fav.on{{background:var(--seal);border-color:var(--seal);color:#fff}}
+.story{{margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}}
+.story h2{{font-family:var(--serif);font-weight:900;font-size:19px;margin:0 0 10px}}
+.story p{{margin:0 0 12px;color:var(--ink-soft)}}
+.spec{{margin:26px 0 0;border-top:1px solid var(--line)}}
+.spec div{{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:13.5px}}
+.spec dt{{color:var(--soft)}} .spec dd{{margin:0}}
+.tags{{margin:20px 0 0;font-size:13.5px;color:var(--soft)}}
+.tags a{{color:var(--qingdai);border-bottom:1px solid var(--line);margin-right:16px}}
+.tags a:hover{{color:var(--seal)}}
+.pager{{display:flex;justify-content:space-between;gap:20px;margin-top:36px;padding-top:18px;border-top:2px solid var(--ink);font-size:14px}}
+button.copy{{background:none;border:0;padding:0;font-size:14px;color:var(--qingdai);border-bottom:1px solid var(--qingdai);cursor:pointer;font-family:var(--sans)}}
+button.copy:hover{{color:var(--seal);border-color:var(--seal)}}
+.related{{margin-top:52px;border-top:2px solid var(--ink);padding-top:20px}}
+.related h2{{font-family:var(--serif);font-weight:900;font-size:22px;margin:0}}
+.rel-sub{{margin:4px 0 0;font-size:13px;color:var(--soft)}}
+.rel-grid{{display:grid;grid-template-columns:repeat(6,1fr);gap:26px 18px;padding:24px 0 6px;align-items:start}}
+.rel-card{{display:block}} .rel-card img{{width:100%;object-fit:cover;display:block;border-radius:3px;background:#ece5cf}}
+.rel-card span{{display:block;margin-top:8px;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+@media(max-width:960px){{.rel-grid{{grid-template-columns:repeat(3,1fr)}}}}
+@media(max-width:860px){{.detail,.detail.square{{display:flex;flex-direction:column;gap:26px}}.info{{display:contents}}.info-head{{order:1}}.pic{{order:2}}.info-rest{{order:3}}h1{{font-size:34px}}.pic{{max-width:420px}}.detail.wide .pic{{max-width:100%}}}}
+@media(max-width:640px){{main{{padding:0 18px}}.rel-grid{{grid-template-columns:repeat(2,1fr);gap:20px 14px}}}}
+</style>
 </head>
 <body>
-<header class="masthead"><p class="mh-eyebrow">AI WALLPAPER LIBRARY</p><a class="mh-brand" href="../index.html">{site_name}</a></header>
+{top_html}
 <main>
-<div class="head">
-<div class="head-main">
-<p class="crumb"><a href="../index.html">画廊</a><span>/</span><a href="series-{series_id}.html">{series_name}</a><span>/</span><span class="here">{title}</span></p>
-<h1><span class="seal" aria-hidden="true"></span>{title}</h1>
+<p class="crumb"><a href="../index.html">画廊</a><span>/</span><a href="series-{series_id}.html">{series_name}</a><span>/</span>{title}</p>
+<section class="detail{layout_class}">
+<figure class="pic"><img src="../{file}" alt="{alt_text}" style="aspect-ratio:{width} / {height}">
+<figcaption><span>{title}</span><span>{width}×{height}</span></figcaption></figure>
+<div class="info"><div class="info-head">
+<p class="kicker">第{series_no}辑 · <a href="series-{series_id}.html">{series_name}</a></p>
+<h1>{title}</h1>
 <p class="cap">{caption}</p>
-<p class="head-meta"><span>{width}×{height}</span><span>{kind_label}</span><span>{category}</span><span>{date}</span></p>
-</div>
-<div class="head-act">
-<a class="dl" href="../{file}" download="ai-wallpaper-{id}.webp">下载原图</a>
-<p class="dl-note">{width}×{height} · {file_size_kb} KB · 免费</p>
-</div>
-</div>
-<figure><img src="../{file}" alt="{alt_text}" style="aspect-ratio:{width} / {height}"></figure>
-{story_html}
-{dl_alt_html}
-<p class="fav-wrap"><button class="fav" type="button" id="fav-btn">☆ 收藏这张</button> <span style="font-size:13px;color:var(--soft)">只保存在这台设备上</span></p>
+<p class="meta-line">{width}×{height} · {kind_label} · {category} · {date} 更新 · 免费下载</p>
+<div class="actions"><a class="btn" href="../{file}" download="ai-wallpaper-{id}.webp">下载原图</a>{dl_alt_html}<button class="fav" type="button" id="fav-btn">☆ 收藏这张</button></div>
 <script>(function(){{var KEY='ai-wallpaper-favs',id='{id}';var btn=document.getElementById('fav-btn');function load(){{try{{return JSON.parse(localStorage.getItem(KEY)||'[]');}}catch(e){{return [];}}}}function save(v){{try{{localStorage.setItem(KEY,JSON.stringify(v));}}catch(e){{}}}}function paint(){{var f=load();var on=f.indexOf(id)>=0;btn.textContent=on?'★ 已收藏':'☆ 收藏这张';btn.className=on?'fav on':'fav';}}btn.onclick=function(){{var f=load();var i=f.indexOf(id);if(i>=0){{f.splice(i,1);}}else{{f.push(id);}}save(f);paint();}};paint();}})();</script>
-<div class="info"><h2>图片信息</h2><table>{info_html}</table></div>
-<p class="copy-wrap"><button class="copy" type="button" data-url="{base_url}/pages/{id}.html" onclick="copyLink(this)">复制本页链接</button> <span id="copy-tip" style="font-size:13px;color:var(--soft)"></span></p>
+</div><div class="info-rest">
+{story_html}
+<dl class="spec">{info_html}</dl>
+<p class="tags">标签　{tags_html}</p>
+<div class="pager">{prev}<button class="copy" type="button" data-url="{base_url}/pages/{id}.html" onclick="copyLink(this)">复制本页链接</button>{next}</div>
+<p style="margin:8px 0 0;font-size:13px;color:var(--soft)"><span id="copy-tip"></span></p>
 <script>function copyLink(btn){{var u=btn.getAttribute('data-url')||location.href.split('#')[0];var tip=document.getElementById('copy-tip');function done(){{tip.textContent='已复制，去分享吧';btn.textContent='已复制 ✓';}}function fallback(){{var t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();try{{document.execCommand('copy');done();}}catch(e){{window.prompt('复制这条链接：',u);}}document.body.removeChild(t);}}if(navigator.clipboard&&navigator.clipboard.writeText){{navigator.clipboard.writeText(u).then(done,fallback);}}else{{fallback();}}}}</script>
-<div class="tags"><span class="tags-label">标签</span>{tags_html}</div>
+</div></div>
+</section>
 <section class="related"><h2>同系列推荐</h2><p class="rel-sub">同系列优先，同标签补足。</p><div class="rel-grid">{related_html}</div></section>
-<nav>{prev}{next}</nav>
 </main>
-<footer><b>{site_name}</b> · 持续更新，每周上新<br>图片由 AI 生成，仅供个人壁纸使用。<br><a href="guide.html">设为壁纸教程</a> · <a href="about.html">关于我们</a> · <a href="terms.html">使用条款</a> · <a href="privacy.html">隐私政策</a> · <a href="https://github.com/kofwj/ai-wallpaper/issues">联系我们</a> · <a href="changelog.html">更新日志</a><br>© 2026 {site_name}</footer>
+{footer_html}
 </body>
 </html>
 """
@@ -334,7 +370,7 @@ def derive_tags(title, category, season=None):
     标题按 2 字切分，末尾剩单字时并入前一块（如“春山桃花源” ->
     春山/桃花源）；去重，3-5 个。标签只取标题、分类、季节里的真实词。
     """
-    title = (title or "").strip()
+    title = re.sub(r"[\s·・\-—_，,。.、/\\|]+", "", title or "")
     chunks = [title[i:i + 2] for i in range(0, len(title), 2)]
     if chunks and len(chunks[-1]) == 1 and len(chunks) > 1:
         chunks[-2] += chunks[-1]
@@ -429,11 +465,11 @@ def render_story_block(story):
     if not story or not str(story).strip():
         return ""
     paras = "".join(
-        f'<p class="story-text">{xml_escape(p.strip())}</p>'
+        f'<p>{xml_escape(p.strip())}</p>'
         for p in str(story).split("\n\n") if p.strip())
     if not paras:
         return ""
-    return ('<section class="story"><p class="story-eyebrow">一图一故事</p>'
+    return ('<section class="story"><h2>一图一故事</h2>'
             f"{paras}</section>")
 
 
@@ -479,7 +515,6 @@ def render_detail(w, prev_id, next_id, base_url, site_name, series_name,
     kind = kind_of(w)
     desktop = kind != "phone"
     kind_label = KIND_LABELS.get(kind, kind) + "壁纸"
-    extra_style = ""
     page_title = (f"{w['title']} | {w['width']}×{w['height']} {kind_label} | "
                   f"{site_name}")
     meta_desc = (f"{w.get('caption') or ''} {w['title']}，{w['category']}{kind_label}，"
@@ -519,13 +554,11 @@ def render_detail(w, prev_id, next_id, base_url, site_name, series_name,
     # backfill_small_and_sizes 先补齐）。
     if w.get("small_file"):
         dl_alt_html = (
-            f'<p class="dl-alt">省流量版 '
-            f'<a href="../{w["small_file"]}" '
-            f'download="ai-wallpaper-{w["id"]}-small.webp">'
+            f'<a class="alt" href="../{w["small_file"]}" '
+            f'download="ai-wallpaper-{w["id"]}-small.webp">省流量版 '
             f'{w.get("small_width", KIND_SMALL_WIDTH.get(kind, SMALL_WIDTH))}×'
             f'{w.get("small_height", "")} · '
-            f'{fmt_size(w.get("small_file_size_kb"))}</a>'
-            f'（适合流量下载）</p>')
+            f'{fmt_size(w.get("small_file_size_kb"))}</a>')
     else:
         dl_alt_html = ""
     # 方向 5：信息表——尺寸、文件大小、上传日期、系列、授权，末尾两行
@@ -554,7 +587,7 @@ def render_detail(w, prev_id, next_id, base_url, site_name, series_name,
             gen_text += f"，种子 {w['seed']}"
         rows.append(("生成参数", gen_text))
     info_html = "".join(
-        f"<tr><th>{k}</th><td>{v}</td></tr>" for k, v in rows if v)
+        f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in rows if v)
     story_html = render_story_block(w.get("story"))
     return DETAIL_TEMPLATE.format(
         title=w["title"], caption=w["caption"], base_url=base_url,
@@ -567,7 +600,12 @@ def render_detail(w, prev_id, next_id, base_url, site_name, series_name,
         page_title=page_title, meta_desc=meta_desc, alt_text=alt_text,
         tags_html=tags_html, related_html=related_html,
         dl_alt_html=dl_alt_html, info_html=info_html,
-        story_html=story_html, extra_style=extra_style,
+        story_html=story_html,
+        layout_class=(" wide" if w["width"] > w["height"]
+                      else " square" if w["width"] == w["height"] else ""),
+        series_no=int((w.get("series") or "s0")[1:]),
+        top_html=top_html("壁纸", site_name),
+        footer_html=footer_html(site_name),
         dl_kind=f" {kind_label}" if desktop else "",
         file_size_kb=w.get("file_size_kb",""),
     )
@@ -596,33 +634,53 @@ SERIES_TEMPLATE = """<!doctype html>
 <link rel="preload" href="/fonts/noto-serif-sc-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/noto-sans-sc-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/site.css?v=3">
+<link rel="stylesheet" href="/assets/site.css?v=4">
 <style>
-
-main{{max-width:1120px;margin:0 auto;padding:36px 20px 16px}}
-h1{{font-family:var(--serif);font-weight:900;font-size:44px;line-height:1.25;letter-spacing:.1em;margin:14px 0 6px}}
-p.desc{{color:var(--ink-soft);font-size:16.5px;margin:8px 0 0}}
-p.count{{margin:10px 0 0;font-size:13.5px;letter-spacing:.1em;color:var(--soft)}}
-.cover{{margin:28px 0 0;display:flex;gap:20px;align-items:flex-end;flex-wrap:wrap}} .cover img{{width:180px;border-radius:14px;border:1px solid var(--line-soft);box-shadow:0 20px 40px -20px rgba(31,35,39,.28);display:block}} .cover p{{margin:0;font-size:13.5px;color:var(--soft);letter-spacing:.06em}}
-.series-story{{display:flex;gap:24px;background:var(--card);border:1px solid var(--line-soft);border-radius:16px;padding:22px;margin:28px 0 0;align-items:flex-start}} .series-story img{{width:150px;border-radius:12px;border:1px solid var(--line-soft);display:block;flex:none}} .series-story .story-eyebrow{{margin:0;font-size:11px;font-weight:500;letter-spacing:.34em;color:var(--seal)}} .series-story h2{{font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:.06em;margin:10px 0 0}} .series-story p.story-text{{font-family:var(--serif);font-size:15.5px;line-height:2.0;color:var(--ink-soft);margin:12px 0 0}} .series-story a.more{{display:inline-block;margin-top:16px;color:var(--seal);text-decoration:none;font-size:14px;letter-spacing:.08em}} .series-story a.more:hover{{text-decoration:underline}}
-.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px;margin:28px 0 8px;align-items:start}}
-.card{{background:var(--card);border:1px solid var(--line-soft);border-radius:16px;overflow:hidden;transition:transform .35s,box-shadow .35s}} .card:hover{{transform:translateY(-5px);box-shadow:0 16px 32px -16px rgba(31,35,39,.22)}} .card img{{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#ece5cf}} .card .meta{{padding:14px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}} .card .meta b{{font-size:15px;font-weight:500;flex:1;min-width:0}} .card .meta b a{{text-decoration:none;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}} .card .meta b a:hover{{color:var(--accent);text-decoration:underline}} .card .meta span{{font-size:12px;color:var(--faint);white-space:nowrap}}
-
-@media(max-width:640px){{h1{{font-size:32px}} .grid{{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}} .cover img{{width:140px}}}}
-</style>{extra_style}
+main{{max-width:1180px;margin:0 auto;padding:0 28px}}
+.shead{{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:52px;padding:38px 0 34px;align-items:start}}
+.shead.square{{grid-template-columns:minmax(0,1fr) 340px}}
+.shead.wide{{grid-template-columns:minmax(0,1fr) 460px}}
+h1{{font-family:var(--serif);font-weight:900;font-size:52px;line-height:1.25;letter-spacing:.04em;margin:10px 0 0}}
+.desc{{margin:16px 0 0;font-size:16.5px;color:var(--ink-soft);max-width:30em}}
+.facts{{margin:24px 0 0;display:flex;gap:34px;flex-wrap:wrap}}
+.facts div b{{display:block;font-family:var(--serif);font-weight:900;font-size:24px;line-height:1.2;white-space:nowrap}}
+.facts div span{{font-size:12.5px;color:var(--soft)}}
+.series-story{{margin-top:32px;padding-top:22px;border-top:1px solid var(--line);max-width:34em}}
+.series-story h2{{font-family:var(--serif);font-weight:900;font-size:19px;margin:0 0 10px}}
+.series-story p{{margin:0 0 10px;color:var(--ink-soft)}}
+.cover{{margin:0}} .cover img{{width:100%;height:auto;display:block;border-radius:3px}}
+.cover figcaption{{margin-top:9px;font-size:13px;color:var(--soft);display:flex;justify-content:space-between;gap:12px}}
+.wallhead{{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:2px solid var(--ink);padding-top:20px}}
+.wallhead h2{{font-family:var(--serif);font-weight:900;font-size:22px;margin:0}}
+.wallhead span{{font-size:13px;color:var(--soft)}}
+.grid{{display:grid;grid-template-columns:repeat(4,1fr);gap:32px 22px;padding:26px 0 6px;align-items:start}}
+.grid.wide{{grid-template-columns:repeat(3,1fr)}}
+.card{{margin:0}} .card img{{width:100%;object-fit:cover;display:block;border-radius:3px;background:#ece5cf}}
+.card figcaption{{margin-top:9px;display:flex;justify-content:space-between;gap:8px;font-size:14px}}
+.card figcaption b{{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+.card figcaption span{{color:var(--faint);font-size:12px;white-space:nowrap}}
+@media(max-width:960px){{.grid{{grid-template-columns:repeat(3,1fr)}}.grid.wide{{grid-template-columns:repeat(2,1fr)}}}}
+@media(max-width:860px){{.shead,.shead.square,.shead.wide{{grid-template-columns:1fr;gap:28px}}.cover{{max-width:300px}}.shead.wide .cover{{max-width:100%}}h1{{font-size:38px}}}}
+@media(max-width:640px){{main{{padding:0 18px}}.grid{{grid-template-columns:repeat(2,1fr);gap:24px 14px}}.grid.wide{{grid-template-columns:1fr}}}}
+</style>
 </head>
 <body>
-<header class="masthead"><p class="mh-eyebrow">AI WALLPAPER LIBRARY</p><a class="mh-brand" href="../index.html">{site_name}</a></header>
+{top_html}
 <main>
-<p class="eyebrow">SERIES</p>
+<section class="shead{layout_class}"><div>
+<p class="kicker">第{series_no}辑 · {kind_label}</p>
 <h1>{series_name}</h1>
 <p class="desc">{series_desc}</p>
-<p class="count">{count} 张 · 最近更新 {latest_date}</p>
-<div class="cover"><img src="../{cover_file}" alt="{cover_title}"><p>封面：{cover_title}</p></div>
+<div class="facts"><div><b>{count}</b><span>张壁纸</span></div><div><b>{cover_width}×{cover_height}</b><span>{kind_label}尺寸</span></div><div><b>{latest_short}</b><span>最近更新</span></div></div>
 {series_story_html}
-<div class="grid{grid_class}">{cards_html}</div>
+</div>
+<figure class="cover"><img src="../{cover_file}" alt="{series_name}系列封面：{cover_title}">
+<figcaption><span>封面：{cover_title}</span><span>{cover_width}×{cover_height}</span></figcaption></figure>
+</section>
+<div class="wallhead"><h2>这一辑全部</h2><span>{count} 张 · 点图看详情</span></div>
+<section class="grid{layout_class}">{cards_html}</section>
 </main>
-<footer><b>{site_name}</b> · 持续更新，每周上新<br>图片由 AI 生成，仅供个人壁纸使用。<br><a href="guide.html">设为壁纸教程</a> · <a href="about.html">关于我们</a> · <a href="terms.html">使用条款</a> · <a href="privacy.html">隐私政策</a> · <a href="https://github.com/kofwj/ai-wallpaper/issues">联系我们</a> · <a href="changelog.html">更新日志</a><br>© 2026 {site_name}</footer>
+{footer_html}
 </body>
 </html>
 """
@@ -646,27 +704,16 @@ def build_series_pages(data, dry_run=False):
         latest = max(w.get("date") or "" for w in items)
         desktop = kind_of(s) != "phone"
         cards = "".join(
-            f'<div class="card"><a href="{w["id"]}.html">'
+            f'<figure class="card"><a href="{w["id"]}.html">'
             f'<img style="aspect-ratio:{w["width"]}/{w["height"]}" '
-            f'src="../{w["file"]}" alt="{w["title"]}" loading="lazy">'
-            f'</a><div class="meta"><b><a href="{w["id"]}.html">'
-            f'{w["title"]}</a></b><span>{w["width"]}×{w["height"]}</span>'
-            f'</div></div>' for w in items)
-        # 非手机系列：列宽放宽、封面/辑首图放大；卡片比例按真实尺寸内联。
-        if desktop:
-            extra_style = (
-                "\n<style>.grid.desktop{grid-template-columns:"
-                "repeat(auto-fill,minmax(320px,1fr))}"
-                ".cover img{width:420px;max-width:100%}"
-                ".series-story img{width:300px;max-width:100%}"
-                "@media(max-width:640px){.grid.desktop{grid-template-columns:"
-                "repeat(auto-fill,minmax(240px,1fr))}.cover img{width:100%}"
-                ".series-story{flex-direction:column}"
-                ".series-story img{width:100%}}</style>")
-            grid_class = " desktop"
-        else:
-            extra_style = ""
-            grid_class = ""
+            f'src="../{w["file"]}" alt="{w["title"]}" loading="lazy"></a>'
+            f'<figcaption><b>{w["title"]}</b>'
+            f'<span>{w["width"]}×{w["height"]}</span>'
+            f'</figcaption></figure>' for w in items)
+        # 版式按封面比例：横版封面列放宽、图墙三列；方形封面列 340。
+        layout_class = (" wide" if cover["width"] > cover["height"]
+                        else " square" if cover["width"] == cover["height"]
+                        else "")
         # JSON-LD 深化：系列页是 CollectionPage，附 ItemList（图名 + 链接）。
         series_ld = {
             "@context": "https://schema.org",
@@ -690,18 +737,14 @@ def build_series_pages(data, dry_run=False):
         story_w = next((w for w in items if w.get("story")), None)
         if story_w is not None:
             story_paras = "".join(
-                f'<p class="story-text">{xml_escape(p.strip())}</p>'
+                f'<p>{xml_escape(p.strip())}</p>'
                 for p in str(story_w["story"]).split("\n\n") if p.strip())
             series_story_html = (
                 '<section class="series-story">'
-                f'<a href="{story_w["id"]}.html">'
-                f'<img src="../{story_w["file"]}" alt="{story_w["title"]}">'
-                "</a><div>"
-                f'<p class="story-eyebrow">辑首故事 · {s.get("name", "")}</p>'
-                f"<h2>{story_w['title']}</h2>"
+                f"<h2>辑首故事 · {story_w['title']}</h2>"
                 f"{story_paras}"
-                f'<a class="more" href="{story_w["id"]}.html">查看这张壁纸 →</a>'
-                "</div></section>")
+                f'<p><a class="alt" href="{story_w["id"]}.html">查看这张壁纸</a></p>'
+                "</section>")
         else:
             series_story_html = ""
         html = SERIES_TEMPLATE.format(
@@ -711,8 +754,11 @@ def build_series_pages(data, dry_run=False):
             cover_title=cover["title"], cards_html=cards,
             series_story_html=series_story_html,
             base_url=base_url, site_name=site_name, json_ld=json_ld,
-            kind_label=kind_label(s),
-            extra_style=extra_style, grid_class=grid_class)
+            kind_label=kind_label(s), layout_class=layout_class,
+            series_no=int(s["id"][1:]), cover_width=cover["width"],
+            cover_height=cover["height"], latest_short=latest[5:],
+            top_html=top_html("系列", site_name),
+            footer_html=footer_html(site_name))
         path = os.path.join(PAGES_DIR, f"series-{s['id']}.html")
         pages.append(path)
         if dry_run:
@@ -744,40 +790,47 @@ ABOUT_TEMPLATE = """<!doctype html>
 <link rel="manifest" href="../manifest.webmanifest">
 <script type="application/ld+json">{json_ld}</script>
 <link rel="preload" href="/fonts/noto-serif-sc-900.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/noto-sans-sc-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/noto-sans-sc-400.woff2" as="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/site.css?v=3">
+<link rel="stylesheet" href="/assets/site.css?v=4">
 <style>
-main{{max-width:760px;margin:0 auto;padding:36px 20px 16px}}
-h1{{font-family:var(--serif);font-weight:900;font-size:40px;line-height:1.25;letter-spacing:.06em;margin:14px 0 6px}}
-.stats{{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 0}} .stats div{{flex:1;min-width:140px;background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:16px 18px;text-align:center}} .stats b{{display:block;font-family:var(--serif);font-weight:900;font-size:30px;color:var(--seal)}} .stats span{{font-size:12.5px;letter-spacing:.12em;color:var(--soft)}}
-h2{{font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:.08em;margin:40px 0 4px}}
-table.series{{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line-soft);border-radius:14px;overflow:hidden;margin-top:16px}} table.series th,table.series td{{padding:12px 18px;text-align:left;border-top:1px solid var(--line-soft);font-size:14.5px}} table.series tr:first-child th,table.series tr:first-child td{{border-top:none}} table.series th{{width:130px;white-space:nowrap}} table.series td.count{{width:76px;white-space:nowrap;color:var(--faint)}} table.series th a{{color:var(--seal);text-decoration:none}} table.series th a:hover{{text-decoration:underline}} table.series td{{color:var(--ink-soft)}}
-.links{{display:flex;gap:10px;flex-wrap:wrap;margin:36px 0 0}} .links a{{display:inline-block;text-decoration:none;padding:11px 24px;border-radius:999px;font-size:14px;letter-spacing:.08em;border:1px solid var(--line);color:var(--ink-soft);background:var(--card)}} .links a.primary{{background:var(--ink);border-color:var(--ink);color:#f5f1e6}} .links a:hover{{border-color:var(--ink);color:var(--ink)}} .links a.primary:hover{{background:var(--accent);border-color:var(--accent);color:#f5f1e6}}
-
-@media(max-width:600px){{h1{{font-size:30px}} main{{padding-top:28px}}}}
+main{{max-width:1180px;margin:0 auto;padding:38px 28px 16px}}
+h1{{font-family:var(--serif);font-weight:900;font-size:44px;line-height:1.25;letter-spacing:.04em;margin:10px 0 0}}
+.lede{{margin:16px 0 0;font-size:16.5px;color:var(--ink-soft);max-width:34em}}
+.facts{{margin:28px 0 0;display:flex;gap:38px;flex-wrap:wrap}}
+.facts div b{{display:block;font-family:var(--serif);font-weight:900;font-size:30px;line-height:1.2;white-space:nowrap}}
+.facts div span{{font-size:12.5px;color:var(--soft)}}
+h2{{font-family:var(--serif);font-weight:900;font-size:22px;margin:44px 0 0;border-top:2px solid var(--ink);padding-top:20px}}
+table.series{{width:100%;border-collapse:collapse;margin-top:10px}}
+table.series th,table.series td{{padding:12px 14px 12px 0;text-align:left;border-bottom:1px solid var(--line);font-size:14.5px;vertical-align:top}}
+table.series th{{width:170px;white-space:nowrap;font-weight:500}}
+table.series td.count{{width:76px;white-space:nowrap;color:var(--faint)}}
+table.series th a:hover{{color:var(--seal)}}
+table.series td{{color:var(--ink-soft)}}
+.links{{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin:36px 0 0}}
+@media(max-width:640px){{main{{padding:30px 18px 16px}}h1{{font-size:34px}}table.series th{{width:110px;white-space:normal}}}}
 </style>
 </head>
 <body>
-<header class="masthead"><p class="mh-eyebrow">AI WALLPAPER LIBRARY</p><a class="mh-brand" href="../index.html">{site_name}</a></header>
+{top_html}
 <main>
-<p class="eyebrow">ABOUT · 关于本站</p>
+<p class="kicker">关于</p>
 <h1>关于本站</h1>
-<p class="cap">东方美学的 AI 壁纸小站：水墨、青花、敦煌、传统色，手机、桌面与头像都有，免费下载。</p>
-<div class="stats">
+<p class="lede">东方美学的 AI 壁纸小站：水墨、青花、敦煌、传统色，手机、桌面与头像都有，免费下载。</p>
+<div class="facts">
 <div><b>{total}</b><span>张壁纸</span></div>
 <div><b>{series_count}</b><span>个系列</span></div>
 <div><b>{latest_date}</b><span>最近更新</span></div>
 </div>
 <h2>系列</h2>
 <table class="series">{series_rows}</table>
-<p class="cap" style="margin-top:22px">每周上新：新图入库后，首页的“本周上新”横幅会自动变成最新一辑。壁纸怎么设到手机上，见<a href="guide.html">设为壁纸教程</a>。</p>
+<p class="lede" style="margin-top:26px">每周上新：新图入库后，首页的最新一辑会自动换成新辑。壁纸怎么设到手机上，见<a class="alt" href="guide.html">设为壁纸教程</a>。</p>
 <div class="links">
-<a class="primary" href="../index.html">去挑一张壁纸</a>
-<a href="guide.html">设为壁纸教程</a>
+<a class="btn" href="../index.html">去挑一张壁纸</a>
+<a class="alt" href="guide.html">设为壁纸教程</a>
 </div>
 </main>
-<footer><b>{site_name}</b> · 持续更新，每周上新<br>图片由 AI 生成，仅供个人壁纸使用。<br><a href="guide.html">设为壁纸教程</a> · <a href="about.html">关于我们</a> · <a href="terms.html">使用条款</a> · <a href="privacy.html">隐私政策</a> · <a href="https://github.com/kofwj/ai-wallpaper/issues">联系我们</a> · <a href="changelog.html">更新日志</a><br>© 2026 {site_name}</footer>
+{footer_html}
 </body>
 </html>
 """
@@ -809,6 +862,8 @@ def build_about_page(data, dry_run=False):
         site_name=site_name, base_url=base_url, total=total,
         series_count=len(data.get("series", [])), latest_date=latest,
         cover_file=cover_file, series_rows=rows,
+        top_html=top_html("关于", site_name),
+        footer_html=footer_html(site_name),
         json_ld=json.dumps(ld, ensure_ascii=False))
     path = os.path.join(PAGES_DIR, "about.html")
     if dry_run:
@@ -901,26 +956,31 @@ CHANGELOG_TEMPLATE = """<!doctype html>
 <link rel="manifest" href="../manifest.webmanifest">
 <script type="application/ld+json">{json_ld}</script>
 <link rel="preload" href="/fonts/noto-serif-sc-900.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/noto-sans-sc-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/noto-sans-sc-400.woff2" as="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/site.css?v=3">
+<link rel="stylesheet" href="/assets/site.css?v=4">
 <style>
-main{{max-width:760px;margin:0 auto;padding:36px 20px 16px}}
-h1{{font-family:var(--serif);font-weight:900;font-size:40px;line-height:1.25;letter-spacing:.06em;margin:14px 0 6px}}
-.batch{{margin:34px 0 0;background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:20px 22px}} .batch h2{{font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:.08em;margin:0}} .batch .meta{{margin:4px 0 0;font-size:13.5px;color:var(--soft);letter-spacing:.06em}} .batch .meta a{{color:var(--seal);text-decoration:none}} .batch .meta a:hover{{text-decoration:underline}} .batch ul{{margin:14px 0 0;padding-left:0;list-style:none;columns:2;column-gap:28px}} .batch li{{font-size:14px;line-height:2.1}} .batch li a{{text-decoration:none}} .batch li a:hover{{color:var(--accent);text-decoration:underline}}
-
-@media(max-width:600px){{h1{{font-size:30px}} main{{padding-top:28px}} .batch ul{{columns:1}}}}
+main{{max-width:1180px;margin:0 auto;padding:38px 28px 16px}}
+h1{{font-family:var(--serif);font-weight:900;font-size:44px;line-height:1.25;letter-spacing:.04em;margin:10px 0 0}}
+.lede{{margin:14px 0 0;font-size:16px;color:var(--ink-soft)}}
+.batch{{margin:36px 0 0;border-top:1px solid var(--line);padding-top:22px;max-width:860px}}
+.batch h2{{font-family:var(--serif);font-weight:900;font-size:21px;margin:0}}
+.batch .meta{{margin:4px 0 0;font-size:13.5px;color:var(--soft)}}
+.batch .meta a{{color:var(--seal)}}
+.batch ul{{margin:12px 0 0;padding-left:0;list-style:none;columns:2;column-gap:32px}}
+.batch li{{font-size:14px;line-height:2.1}}
+@media(max-width:640px){{main{{padding:30px 18px 16px}}h1{{font-size:34px}}.batch ul{{columns:1}}}}
 </style>
 </head>
 <body>
-<header class="masthead"><p class="mh-eyebrow">AI WALLPAPER LIBRARY</p><a class="mh-brand" href="../index.html">{site_name}</a></header>
+{top_html}
 <main>
-<p class="eyebrow">CHANGELOG · 更新日志</p>
+<p class="kicker">更新日志</p>
 <h1>更新日志</h1>
-<p class="cap">新图上线记录，最新在最上面。</p>
+<p class="lede">新图上线记录，最新在最上面。</p>
 {batches_html}
 </main>
-<footer><b>{site_name}</b> · 持续更新，每周上新<br>图片由 AI 生成，仅供个人壁纸使用。<br><a href="guide.html">设为壁纸教程</a> · <a href="about.html">关于我们</a> · <a href="terms.html">使用条款</a> · <a href="privacy.html">隐私政策</a> · <a href="https://github.com/kofwj/ai-wallpaper/issues">联系我们</a> · <a href="changelog.html">更新日志</a><br>© 2026 {site_name}</footer>
+{footer_html}
 </body>
 </html>
 """
@@ -967,6 +1027,8 @@ def build_changelog(data, dry_run=False):
                          "itemListElement": ld_items}}
     html = CHANGELOG_TEMPLATE.format(
         site_name=site_name, base_url=base_url, cover_file=cover_file,
+        top_html=top_html(None, site_name),
+        footer_html=footer_html(site_name),
         batches_html="".join(parts), json_ld=json.dumps(ld, ensure_ascii=False))
     path = os.path.join(PAGES_DIR, "changelog.html")
     if dry_run:
