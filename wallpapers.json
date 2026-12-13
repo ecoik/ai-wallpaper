@@ -149,9 +149,9 @@
    "season": null,
    "batch": 1,
    "series": "s01",
-   "file": "images/phone/wp-01.webp",
-   "width": 1152,
-   "height": 2048,
+   "file": "images/phone/wp-01-api.webp",
+   "width": 1440,
+   "height": 3120,
    "caption": "雾起青山，一松独立，看尽晨光初醒。",
    "date": "2026-12-11",
    "tags": [
@@ -160,14 +160,15 @@
     "青山",
     "孤松"
    ],
-   "small_file": "images/phone/small/wp-01.webp",
+   "small_file": "images/phone/small/wp-01-api.webp",
    "small_width": 1080,
    "small_height": 1920,
-   "file_size_kb": 235,
+   "file_size_kb": 423,
    "small_file_size_kb": 46,
-   "model": "内置生图工具",
+   "model": "GPT Image（API）",
    "gen": "内置工具直接生成",
-   "story": "雾是夜里悄悄漫上来的。到了清晨，整座山只剩下一松，和松脚下的一点青。\n\n樵夫说，这松站了几十年，雾来了它不躲，风过了它不追，只是把根再往石头缝里扎深一点。\n\n山下的人起得晚，等第一缕光爬上松顶，雾就散了，青山还是青山。\n\n你若把这张图设成壁纸，每天点亮屏幕，都是雾散之后的样子。"
+   "story": "雾是夜里悄悄漫上来的。到了清晨，整座山只剩下一松，和松脚下的一点青。\n\n樵夫说，这松站了几十年，雾来了它不躲，风过了它不追，只是把根再往石头缝里扎深一点。\n\n山下的人起得晚，等第一缕光爬上松顶，雾就散了，青山还是青山。\n\n你若把这张图设成壁纸，每天点亮屏幕，都是雾散之后的样子。",
+   "seed": null
   },
   {
    "id": "wp-02",
@@ -176,9 +177,9 @@
    "season": null,
    "batch": 1,
    "series": "s01",
-   "file": "images/phone/wp-02.webp",
-   "width": 1152,
-   "height": 2048,
+   "file": "images/phone/wp-02-api.webp",
+   "width": 1440,
+   "height": 3120,
    "caption": "雪落无声，群山披素，天地一色清。",
    "date": "2026-12-11",
    "tags": [
@@ -186,14 +187,15 @@
     "雪后",
     "山峦"
    ],
-   "small_file": "images/phone/small/wp-02.webp",
+   "small_file": "images/phone/small/wp-02-api.webp",
    "small_width": 1080,
    "small_height": 1920,
-   "file_size_kb": 237,
+   "file_size_kb": 214,
    "small_file_size_kb": 49,
-   "model": "内置生图工具",
+   "model": "GPT Image（API）",
    "gen": "内置工具直接生成",
-   "story": "一夜大雪，群山换了素衣。\n\n没有脚印，没有鸟鸣，连风都走得小心翼翼。\n\n雪后的山最安静，安静得能听见自己心里的话。"
+   "story": "一夜大雪，群山换了素衣。\n\n没有脚印，没有鸟鸣，连风都走得小心翼翼。\n\n雪后的山最安静，安静得能听见自己心里的话。",
+   "seed": null
   },
   {
    "id": "wp-03",
@@ -202,9 +204,9 @@
    "season": null,
    "batch": 1,
    "series": "s01",
-   "file": "images/phone/wp-03.webp",
-   "width": 1152,
-   "height": 2048,
+   "file": "images/phone/wp-03-api.webp",
+   "width": 1440,
+   "height": 3120,
    "caption": "红枫映溪，秋水东流，一叶知秋意。",
    "date": "2026-12-11",
    "tags": [
@@ -213,14 +215,15 @@
     "红枫",
     "溪流"
    ],
-   "small_file": "images/phone/small/wp-03.webp",
+   "small_file": "images/phone/small/wp-03-api.webp",
    "small_width": 1080,
    "small_height": 1920,
-   "file_size_kb": 443,
+   "file_size_kb": 565,
    "small_file_size_kb": 96,
-   "model": "内置生图工具",
+   "model": "GPT Image（API）",
    "gen": "内置工具直接生成",
-   "story": "枫叶红的时候，溪水也慢了下来。\n\n一片叶子打着转落进水里，漂过石头，漂过倒影，漂向山的另一边。\n\n秋天不催人，它只是把颜色一层一层加深。"
+   "story": "枫叶红的时候，溪水也慢了下来。\n\n一片叶子打着转落进水里，漂过石头，漂过倒影，漂向山的另一边。\n\n秋天不催人，它只是把颜色一层一层加深。",
+   "seed": null
   },
   {
    "id": "wp-04",
@@ -229,9 +232,9 @@
    "season": null,
    "batch": 1,
    "series": "s01",
-   "file": "images/phone/wp-04.webp",
-   "width": 1120,
-   "height": 2240,
+   "file": "images/phone/wp-04-api.webp",
+   "width": 1440,
+   "height": 3120,
    "caption": "月挂中天，湖光如镜，夜色正清凉。",
    "date": "2026-12-11",
    "tags": [
@@ -239,14 +242,15 @@
     "月夜",
     "山湖"
    ],
-   "small_file": "images/phone/small/wp-04.webp",
+   "small_file": "images/phone/small/wp-04-api.webp",
    "small_width": 1080,
    "small_height": 2160,
-   "file_size_kb": 283,
+   "file_size_kb": 753,
    "small_file_size_kb": 64,
-   "model": "内置生图工具",
+   "model": "GPT Image（API）",
    "gen": "内置工具直接生成",
-   "story": "月亮升起来的时候，湖面先亮了。\n\n山影沉在水底，月影浮在水面，一深一浅，互相照应。\n\n这样的夜晚，适合把心事说给湖听。"
+   "story": "月亮升起来的时候，湖面先亮了。\n\n山影沉在水底，月影浮在水面，一深一浅，互相照应。\n\n这样的夜晚，适合把心事说给湖听。",
+   "seed": null
   },
   {
    "id": "wp-05",
@@ -255,9 +259,9 @@
    "season": null,
    "batch": 1,
    "series": "s01",
-   "file": "images/phone/wp-05.webp",
-   "width": 1152,
-   "height": 2048,
+   "file": "images/phone/wp-05-api.webp",
+   "width": 1440,
+   "height": 3120,
    "caption": "云海翻涌，日出东方，金光洒满峰峦。",
    "date": "2026-12-11",
    "tags": [
@@ -265,14 +269,15 @@
     "云海",
     "日出"
    ],
-   "small_file": "images/phone/small/wp-05.webp",
+   "small_file": "images/phone/small/wp-05-api.webp",
    "small_width": 1080,
    "small_height": 1920,
-   "file_size_kb": 227,
+   "file_size_kb": 316,
    "small_file_size_kb": 45,
-   "model": "内置生图工具",
+   "model": "GPT Image（API）",
    "gen": "内置工具直接生成",
-   "story": "云海翻涌了一整夜，就等这一刻。\n\n太阳从云层里探出头，金光一寸一寸漫过峰峦。\n\n站在高处看日出的人，心里都装着一片海。"
+   "story": "云海翻涌了一整夜，就等这一刻。\n\n太阳从云层里探出头，金光一寸一寸漫过峰峦。\n\n站在高处看日出的人，心里都装着一片海。",
+   "seed": null
   },
   {
    "id": "wp-06",
@@ -281,9 +286,9 @@
    "season": null,
    "batch": 1,
    "series": "s01",
-   "file": "images/phone/wp-06.webp",
-   "width": 1152,
-   "height": 2048,
+   "file": "images/phone/wp-06-api.webp",
+   "width": 1440,
+   "height": 3120,
    "caption": "桃花开满山谷，春风十里，落英缤纷。",
    "date": "2026-12-11",
    "tags": [
@@ -292,14 +297,15 @@
     "桃花",
     "山谷"
    ],
-   "small_file": "images/phone/small/wp-06.webp",
+   "small_file": "images/phone/small/wp-06-api.webp",
    "small_width": 1080,
    "small_height": 1920,
-   "file_size_kb": 447,
+   "file_size_kb": 497,
    "small_file_size_kb": 108,
-   "model": "内置生图工具",
+   "model": "GPT Image（API）",
    "gen": "内置工具直接生成",
-   "story": "桃花开满山谷的时候，春风都有了甜味。\n\n花瓣落进溪水，顺着山势一路漂，漂到哪里，春天就到哪里。\n\n山谷不大，装得下整个春天。"
+   "story": "桃花开满山谷的时候，春风都有了甜味。\n\n花瓣落进溪水，顺着山势一路漂，漂到哪里，春天就到哪里。\n\n山谷不大，装得下整个春天。",
+   "seed": null
   },
   {
    "id": "wp-07",
@@ -308,9 +314,9 @@
    "season": null,
    "batch": 1,
    "series": "s01",
-   "file": "images/phone/wp-07.webp",
-   "width": 1008,
-   "height": 2128,
+   "file": "images/phone/wp-07-api.webp",
+   "width": 1440,
+   "height": 3120,
    "caption": "竹影摇曳，夏风习习，小径通幽处。",
    "date": "2026-12-11",
    "tags": [
@@ -319,14 +325,15 @@
     "竹林",
     "小径"
    ],
-   "small_file": "images/phone/small/wp-07.webp",
+   "small_file": "images/phone/small/wp-07-api.webp",
    "small_width": 1080,
    "small_height": 2280,
-   "file_size_kb": 434,
+   "file_size_kb": 601,
    "small_file_size_kb": 125,
-   "model": "内置生图工具",
+   "model": "GPT Image（API）",
    "gen": "内置工具直接生成",
-   "story": "竹林里的夏天是凉的。\n\n风穿过竹叶，沙沙作响，小径在绿意里弯弯曲曲，通向看不见的地方。\n\n走进去的人，脚步都会不自觉地放轻。"
+   "story": "竹林里的夏天是凉的。\n\n风穿过竹叶，沙沙作响，小径在绿意里弯弯曲曲，通向看不见的地方。\n\n走进去的人，脚步都会不自觉地放轻。",
+   "seed": null
   },
   {
    "id": "wp-08",
@@ -335,9 +342,9 @@
    "season": null,
    "batch": 1,
    "series": "s01",
-   "file": "images/phone/wp-08.webp",
-   "width": 1152,
-   "height": 2048,
+   "file": "images/phone/wp-08-api.webp",
+   "width": 1440,
+   "height": 3120,
    "caption": "红梅傲雪，暗香浮动，寒冬也有暖色。",
    "date": "2026-12-11",
    "tags": [
@@ -346,14 +353,15 @@
     "红梅",
     "雪枝"
    ],
-   "small_file": "images/phone/small/wp-08.webp",
+   "small_file": "images/phone/small/wp-08-api.webp",
    "small_width": 1080,
    "small_height": 1920,
-   "file_size_kb": 267,
+   "file_size_kb": 605,
    "small_file_size_kb": 57,
-   "model": "内置生图工具",
+   "model": "GPT Image（API）",
    "gen": "内置工具直接生成",
-   "story": "雪地里开花的，只有梅。\n\n红得克制，香得清冷，像冬天写给春天的一封信，先寄到枝头。\n\n寒冬也有暖色，只是要耐得住冷才看得见。"
+   "story": "雪地里开花的，只有梅。\n\n红得克制，香得清冷，像冬天写给春天的一封信，先寄到枝头。\n\n寒冬也有暖色，只是要耐得住冷才看得见。",
+   "seed": null
   },
   {
    "id": "wp-09",
@@ -362,9 +370,9 @@
    "season": null,
    "batch": 1,
    "series": "s01",
-   "file": "images/phone/wp-09.webp",
-   "width": 1152,
-   "height": 2048,
+   "file": "images/phone/wp-09-api.webp",
+   "width": 1440,
+   "height": 3120,
    "caption": "飞瀑直下，山涧轰鸣，水声洗去尘心。",
    "date": "2026-12-11",
    "tags": [
@@ -372,14 +380,15 @@
     "山涧",
     "瀑布"
    ],
-   "small_file": "images/phone/small/wp-09.webp",
+   "small_file": "images/phone/small/wp-09-api.webp",
    "small_width": 1080,
    "small_height": 1920,
-   "file_size_kb": 373,
+   "file_size_kb": 418,
    "small_file_size_kb": 78,
-   "model": "内置生图工具",
+   "model": "GPT Image（API）",
    "gen": "内置工具直接生成",
-   "story": "瀑布从山涧里冲出来，声音先到，水雾后到。\n\n站在潭边，衣袖很快就湿了，心里的灰尘也被冲走大半。\n\n山里的水，从来不绕路。"
+   "story": "瀑布从山涧里冲出来，声音先到，水雾后到。\n\n站在潭边，衣袖很快就湿了，心里的灰尘也被冲走大半。\n\n山里的水，从来不绕路。",
+   "seed": null
   },
   {
    "id": "wp-10",
@@ -388,9 +397,9 @@
    "season": null,
    "batch": 1,
    "series": "s01",
-   "file": "images/phone/wp-10.webp",
-   "width": 1152,
-   "height": 2048,
+   "file": "images/phone/wp-10-api.webp",
+   "width": 1440,
+   "height": 3120,
    "caption": "芦苇摇曳，黄昏湖畔，晚霞染尽天边。",
    "date": "2026-12-11",
    "tags": [
@@ -399,14 +408,15 @@
     "芦苇",
     "黄昏"
    ],
-   "small_file": "images/phone/small/wp-10.webp",
+   "small_file": "images/phone/small/wp-10-api.webp",
    "small_width": 1080,
    "small_height": 1920,
-   "file_size_kb": 330,
+   "file_size_kb": 514,
    "small_file_size_kb": 75,
-   "model": "内置生图工具",
+   "model": "GPT Image（API）",
    "gen": "内置工具直接生成",
-   "story": "黄昏的湖畔，芦苇比人高。\n\n晚霞把水面染成金红，风一吹，整片芦苇荡都低下了头。\n\n一天到这里，就该慢慢收尾了。"
+   "story": "黄昏的湖畔，芦苇比人高。\n\n晚霞把水面染成金红，风一吹，整片芦苇荡都低下了头。\n\n一天到这里，就该慢慢收尾了。",
+   "seed": null
   },
   {
    "id": "wp-11",
@@ -415,9 +425,9 @@
    "season": null,
    "batch": 1,
    "series": "s01",
-   "file": "images/phone/wp-11.webp",
-   "width": 1008,
-   "height": 2128,
+   "file": "images/phone/wp-11-api.webp",
+   "width": 1440,
+   "height": 3120,
    "caption": "晨光洒落层层梯田，山间一片金黄。",
    "date": "2026-12-11",
    "tags": [
@@ -425,14 +435,15 @@
     "梯田",
     "晨光"
    ],
-   "small_file": "images/phone/small/wp-11.webp",
+   "small_file": "images/phone/small/wp-11-api.webp",
    "small_width": 1080,
    "small_height": 2280,
-   "file_size_kb": 339,
+   "file_size_kb": 526,
    "small_file_size_kb": 76,
-   "model": "内置生图工具",
+   "model": "GPT Image（API）",
    "gen": "内置工具直接生成",
-   "story": "晨光先照到最高的梯田，再一层一层往下走。\n\n水面映着天光，像山腰上挂了许多面小镜子。\n\n这是农人一辈子一辈子，往山上搬的光。"
+   "story": "晨光先照到最高的梯田，再一层一层往下走。\n\n水面映着天光，像山腰上挂了许多面小镜子。\n\n这是农人一辈子一辈子，往山上搬的光。",
+   "seed": null
   },
   {
    "id": "wp-12",
@@ -441,9 +452,9 @@
    "season": null,
    "batch": 1,
    "series": "s01",
-   "file": "images/phone/wp-12.webp",
-   "width": 1120,
-   "height": 2240,
+   "file": "images/phone/wp-12-api.webp",
+   "width": 1440,
+   "height": 3120,
    "caption": "雨后初霁，云雾缭绕，青山更显苍翠。",
    "date": "2026-12-11",
    "tags": [
@@ -452,14 +463,15 @@
     "青山",
     "云雾"
    ],
-   "small_file": "images/phone/small/wp-12.webp",
+   "small_file": "images/phone/small/wp-12-api.webp",
    "small_width": 1080,
    "small_height": 2160,
-   "file_size_kb": 304,
+   "file_size_kb": 322,
    "small_file_size_kb": 65,
-   "model": "内置生图工具",
+   "model": "GPT Image（API）",
    "gen": "内置工具直接生成",
-   "story": "雨停了，云还没散。\n\n青山被洗过一遍，绿得发亮，雾气在山腰间慢慢游走。\n\n雨后的山最有耐心，等云散，也等你来。"
+   "story": "雨停了，云还没散。\n\n青山被洗过一遍，绿得发亮，雾气在山腰间慢慢游走。\n\n雨后的山最有耐心，等云散，也等你来。",
+   "seed": null
   },
   {
    "id": "wp-13",
@@ -468,9 +480,9 @@
    "season": null,
    "batch": 1,
    "series": "s01",
-   "file": "images/phone/wp-13.webp",
-   "width": 1152,
-   "height": 2048,
+   "file": "images/phone/wp-13-api.webp",
+   "width": 1440,
+   "height": 3120,
    "caption": "古寺隐于秋林，钟声悠远，心境空明。",
    "date": "2026-12-11",
    "tags": [
@@ -479,14 +491,15 @@
     "钟声",
     "秋林"
    ],
-   "small_file": "images/phone/small/wp-13.webp",
+   "small_file": "images/phone/small/wp-13-api.webp",
    "small_width": 1080,
    "small_height": 1920,
-   "file_size_kb": 395,
+   "file_size_kb": 832,
    "small_file_size_kb": 87,
-   "model": "内置生图工具",
+   "model": "GPT Image（API）",
    "gen": "内置工具直接生成",
-   "story": "钟声从秋林深处传来，一声，又一声。\n\n古寺藏在红叶后面，只露出飞檐的一角。\n\n听钟的人不必进山，心静了，哪里都是山门。"
+   "story": "钟声从秋林深处传来，一声，又一声。\n\n古寺藏在红叶后面，只露出飞檐的一角。\n\n听钟的人不必进山，心静了，哪里都是山门。",
+   "seed": null
   },
   {
    "id": "wp-14",
@@ -495,9 +508,9 @@
    "season": null,
    "batch": 1,
    "series": "s01",
-   "file": "images/phone/wp-14.webp",
-   "width": 1152,
-   "height": 2048,
+   "file": "images/phone/wp-14-api.webp",
+   "width": 1440,
+   "height": 3120,
    "caption": "孤舟江上，渔火点点，夜色温柔。",
    "date": "2026-12-11",
    "tags": [
@@ -506,14 +519,15 @@
     "孤舟",
     "渔火"
    ],
-   "small_file": "images/phone/small/wp-14.webp",
+   "small_file": "images/phone/small/wp-14-api.webp",
    "small_width": 1080,
    "small_height": 1920,
-   "file_size_kb": 185,
+   "file_size_kb": 823,
    "small_file_size_kb": 32,
-   "model": "内置生图工具",
+   "model": "GPT Image（API）",
    "gen": "内置工具直接生成",
-   "story": "江面上只有一艘船，船上只有一盏火。\n\n渔火摇摇晃晃，照着水，也照着打鱼人回家的路。\n\n夜色再大，也大不过一盏灯。"
+   "story": "江面上只有一艘船，船上只有一盏火。\n\n渔火摇摇晃晃，照着水，也照着打鱼人回家的路。\n\n夜色再大，也大不过一盏灯。",
+   "seed": null
   },
   {
    "id": "wp-15",
@@ -522,9 +536,9 @@
    "season": null,
    "batch": 1,
    "series": "s01",
-   "file": "images/phone/wp-15.webp",
-   "width": 1008,
-   "height": 2240,
+   "file": "images/phone/wp-15-api.webp",
+   "width": 1440,
+   "height": 3120,
    "caption": "野花开满高山草甸，夏日山风轻拂。",
    "date": "2026-12-11",
    "tags": [
@@ -533,14 +547,15 @@
     "草甸",
     "野花"
    ],
-   "small_file": "images/phone/small/wp-15.webp",
+   "small_file": "images/phone/small/wp-15-api.webp",
    "small_width": 1080,
    "small_height": 2400,
-   "file_size_kb": 300,
+   "file_size_kb": 540,
    "small_file_size_kb": 74,
-   "model": "内置生图工具",
+   "model": "GPT Image（API）",
    "gen": "内置工具直接生成",
-   "story": "高山上的夏天很短，野花开得格外认真。\n\n草甸铺到天边，风一吹，花浪一阵一阵。\n\n短暂的东西，往往开得最用力。"
+   "story": "高山上的夏天很短，野花开得格外认真。\n\n草甸铺到天边，风一吹，花浪一阵一阵。\n\n短暂的东西，往往开得最用力。",
+   "seed": null
   },
   {
    "id": "wp-16",
@@ -549,9 +564,9 @@
    "season": null,
    "batch": 1,
    "series": "s01",
-   "file": "images/phone/wp-16.webp",
-   "width": 1152,
-   "height": 2048,
+   "file": "images/phone/wp-16-api.webp",
+   "width": 1440,
+   "height": 3120,
    "caption": "雾锁松林，山道蜿蜒，一步一风景。",
    "date": "2026-12-11",
    "tags": [
@@ -560,14 +575,15 @@
     "雾中",
     "山道"
    ],
-   "small_file": "images/phone/small/wp-16.webp",
+   "small_file": "images/phone/small/wp-16-api.webp",
    "small_width": 1080,
    "small_height": 1920,
-   "file_size_kb": 440,
+   "file_size_kb": 546,
    "small_file_size_kb": 112,
-   "model": "内置生图工具",
+   "model": "GPT Image（API）",
    "gen": "内置工具直接生成",
-   "story": "雾锁松林，山道只看得见眼前几步。\n\n一步一风景，雾散一分，路就多一分。\n\n有些路本来就该慢慢走，急了反而看不清。"
+   "story": "雾锁松林，山道只看得见眼前几步。\n\n一步一风景，雾散一分，路就多一分。\n\n有些路本来就该慢慢走，急了反而看不清。",
+   "seed": null
   },
   {
    "id": "wp-17",
@@ -576,9 +592,9 @@
    "season": null,
    "batch": 1,
    "series": "s01",
-   "file": "images/phone/wp-17.webp",
-   "width": 1152,
-   "height": 2048,
+   "file": "images/phone/wp-17-api.webp",
+   "width": 1440,
+   "height": 3120,
    "caption": "雪夜小屋，灯笼暖光，归家的方向。",
    "date": "2026-12-11",
    "tags": [
@@ -587,14 +603,15 @@
     "小屋",
     "灯笼"
    ],
-   "small_file": "images/phone/small/wp-17.webp",
+   "small_file": "images/phone/small/wp-17-api.webp",
    "small_width": 1080,
    "small_height": 1920,
-   "file_size_kb": 308,
+   "file_size_kb": 1019,
    "small_file_size_kb": 75,
-   "model": "内置生图工具",
+   "model": "GPT Image（API）",
    "gen": "内置工具直接生成",
-   "story": "雪夜里的小屋，灯笼还亮着。\n\n那点暖光隔着风雪，是给晚归的人留的记号。\n\n看见灯，就快到家了。"
+   "story": "雪夜里的小屋，灯笼还亮着。\n\n那点暖光隔着风雪，是给晚归的人留的记号。\n\n看见灯，就快到家了。",
+   "seed": null
   },
   {
    "id": "wp-18",
@@ -603,9 +620,9 @@
    "season": null,
    "batch": 1,
    "series": "s01",
-   "file": "images/phone/wp-18.webp",
-   "width": 1120,
-   "height": 2240,
+   "file": "images/phone/wp-18-api.webp",
+   "width": 1440,
+   "height": 3120,
    "caption": "春江潮水连海平，花月相映，夜色如诗。",
    "date": "2026-12-11",
    "tags": [
@@ -613,14 +630,15 @@
     "春江",
     "花月夜"
    ],
-   "small_file": "images/phone/small/wp-18.webp",
+   "small_file": "images/phone/small/wp-18-api.webp",
    "small_width": 1080,
    "small_height": 2160,
-   "file_size_kb": 458,
+   "file_size_kb": 609,
    "small_file_size_kb": 111,
-   "model": "内置生图工具",
+   "model": "GPT Image（API）",
    "gen": "内置工具直接生成",
-   "story": "春江的水涨起来了，月亮也圆了。\n\n花影落在江面，月影也落在江面，碎成一片银。\n\n一千多年前有人写过这样的夜，今晚还是这样。"
+   "story": "春江的水涨起来了，月亮也圆了。\n\n花影落在江面，月影也落在江面，碎成一片银。\n\n一千多年前有人写过这样的夜，今晚还是这样。",
+   "seed": null
   },
   {
    "id": "wp-19",
@@ -629,9 +647,9 @@
    "season": null,
    "batch": 1,
    "series": "s01",
-   "file": "images/phone/wp-19.webp",
-   "width": 1008,
-   "height": 2128,
+   "file": "images/phone/wp-19-api.webp",
+   "width": 1440,
+   "height": 3120,
    "caption": "仙鹤飞越云端，翱翔于群山之上。",
    "date": "2026-12-11",
    "tags": [
@@ -639,14 +657,15 @@
     "云端",
     "飞鹤"
    ],
-   "small_file": "images/phone/small/wp-19.webp",
+   "small_file": "images/phone/small/wp-19-api.webp",
    "small_width": 1080,
    "small_height": 2280,
-   "file_size_kb": 264,
+   "file_size_kb": 251,
    "small_file_size_kb": 70,
-   "model": "内置生图工具",
+   "model": "GPT Image（API）",
    "gen": "内置工具直接生成",
-   "story": "鹤飞得高，云都在它脚下。\n\n群山一层一层退向远方，天地之间，只剩一声清唳。\n\n有些自由，是要飞到云端才懂的。"
+   "story": "鹤飞得高，云都在它脚下。\n\n群山一层一层退向远方，天地之间，只剩一声清唳。\n\n有些自由，是要飞到云端才懂的。",
+   "seed": null
   },
   {
    "id": "wp-20",
@@ -655,9 +674,9 @@
    "season": null,
    "batch": 1,
    "series": "s01",
-   "file": "images/phone/wp-20.webp",
-   "width": 1152,
-   "height": 2048,
+   "file": "images/phone/wp-20-api.webp",
+   "width": 1440,
+   "height": 3120,
    "caption": "落日熔金，归帆远影，江天一色。",
    "date": "2026-12-11",
    "tags": [
@@ -666,14 +685,15 @@
     "归帆",
     "落日"
    ],
-   "small_file": "images/phone/small/wp-20.webp",
+   "small_file": "images/phone/small/wp-20-api.webp",
    "small_width": 1080,
    "small_height": 1920,
-   "file_size_kb": 300,
+   "file_size_kb": 387,
    "small_file_size_kb": 63,
-   "model": "内置生图工具",
+   "model": "GPT Image（API）",
    "gen": "内置工具直接生成",
-   "story": "落日把江面烧成金色，帆影从金色里慢慢回来。\n\n归帆不急，江水不急，岸上等的人也不急。\n\n一天最好的光，留给回家的人。"
+   "story": "落日把江面烧成金色，帆影从金色里慢慢回来。\n\n归帆不急，江水不急，岸上等的人也不急。\n\n一天最好的光，留给回家的人。",
+   "seed": null
   },
   {
    "id": "wp-21",
