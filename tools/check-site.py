@@ -57,6 +57,12 @@ for w in W:
     if not os.path.exists(f"pages/{w['id']}.html"): errs.append(f"{w['id']} 缺详情页")
 for f in ["googlef4aa49b902f6ff0d.html", "robots.txt", "favicon.svg", "fonts/fonts.css"]:
     if not os.path.exists(f): errs.append(f"缺 {f}")
+# 5b) 生成模型与参数必须一致（API 换图后 gen 残留 SDXL 是 2026-12-16 实测坑）
+for w in W:
+    if "GPT" in (w.get("model") or "") and "SDXL" in (w.get("gen") or ""):
+        errs.append(f"{w['id']} 模型是 GPT Image 但 gen 残留 SDXL: {w['gen']}")
+    if (w.get("gen") or "") == "api":
+        errs.append(f"{w['id']} gen 是占位词 api")
 # 6) 重复标题/id/文件、坏链、JSON-LD、alt
 import collections, glob as _g
 for k in ("id", "title", "file"):
