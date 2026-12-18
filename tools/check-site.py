@@ -26,6 +26,8 @@ base = foot("index.html")
 for p in ["pages/about.html", "pages/guide.html", "pages/terms.html", "pages/privacy.html",
           "pages/changelog.html", "404.html", f"pages/{W[-1]['id']}.html", f"pages/series-{S[-1]['id']}.html"]:
     if foot(p) != base: errs.append(f"页脚不一致: {p}")
+# 2a) 手机版题签不得继承桌面竖排的 min-height:340px（2026-12-18 用户截图：首屏大空白）
+if "min-height:0;border-right:0" not in index: errs.append("手机版 .tiqian 未重置 min-height，首屏会出现大空白")
 # 2b) 共享样式：全站引 site.css 且不许再内联 footer 规则
 import glob
 for p in ["index.html", "404.html"] + glob.glob("pages/*.html"):
