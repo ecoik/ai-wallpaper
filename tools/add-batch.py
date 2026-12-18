@@ -1056,20 +1056,7 @@ def build_changelog(data, dry_run=False):
     cover_file = (wallpapers[-1].get("small_file") or wallpapers[-1]["file"]) if wallpapers else "images/phone/small/wp-01-api.webp"
     parts = []
     ld_items = []
-    prev_n = None
     for n in sorted(batches, reverse=True):
-        # 缺号批次（替换/调整旧图、无新增）留一行说明，免得看着像漏了
-        if prev_n is not None:
-            for gap in range(prev_n - 1, n, -1):
-                parts.append(
-                    f'<section class="batch"><h2>第 {gap} 批 · 旧图替换</h2>'
-                    '<p class="meta">这一批是替换已有图片，没有新增，'
-                    '所以没有新标题。</p></section>')
-                ld_items.append(
-                    {"@type": "ListItem", "position": len(ld_items) + 1,
-                     "name": f"第 {gap} 批 · 旧图替换",
-                     "url": f"{base_url}/pages/changelog.html"})
-        prev_n = n
         items = batches[n]
         date = max(w.get("date") or "" for w in items)
         # 跨系列批次（如补图）按张数列全部系列，不拿第一张的系列当整批标题
