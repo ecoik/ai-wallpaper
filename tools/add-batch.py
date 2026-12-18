@@ -245,7 +245,7 @@ button.copy{{background:none;border:0;padding:0;font-size:14px;color:var(--qingd
 button.copy:hover{{color:var(--seal);border-color:var(--seal)}}
 .related{{margin-top:52px;border-top:2px solid var(--ink);padding-top:20px}}
 .related h2{{font-family:var(--serif);font-weight:900;font-size:22px;margin:0}}
-.rel-sub{{margin:4px 0 0;font-size:13px;color:var(--soft)}}
+.rel-sub{{margin:4px 0 0;font-size:13px;color:var(--soft)}}.rel-sub a{{color:var(--seal)}}
 .rel-grid{{display:grid;grid-template-columns:repeat(6,1fr);gap:26px 18px;padding:24px 0 6px;align-items:start}}
 .rel-card{{display:block}} .rel-card img{{width:100%;object-fit:cover;display:block;border-radius:3px;background:#ece5cf}}
 .rel-card span{{display:block;margin-top:8px;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
@@ -277,7 +277,7 @@ button.copy:hover{{color:var(--seal);border-color:var(--seal)}}
 <script>function copyLink(btn){{var u=btn.getAttribute('data-url')||location.href.split('#')[0];var tip=document.getElementById('copy-tip');function done(){{tip.textContent='已复制，去分享吧';btn.textContent='已复制 ✓';}}function fallback(){{var t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();try{{document.execCommand('copy');done();}}catch(e){{window.prompt('复制这条链接：',u);}}document.body.removeChild(t);}}if(navigator.clipboard&&navigator.clipboard.writeText){{navigator.clipboard.writeText(u).then(done,fallback);}}else{{fallback();}}}}</script>
 </div></div>
 </section>
-<section class="related"><h2>同系列推荐</h2><p class="rel-sub">同系列优先，同标签补足。</p><div class="rel-grid">{related_html}</div></section>
+<section class="related"><h2>同系列推荐</h2><p class="rel-sub">「{series_name}」这一辑共 {series_count} 张，<a href="series-{series_id}.html">看全部 →</a></p><div class="rel-grid">{related_html}</div></section>
 </main>
 {footer_html}
 </body>
@@ -649,6 +649,8 @@ def render_detail(w, prev_id, next_id, base_url, site_name, series_name,
         json_ld_breadcrumb=json_ld_breadcrumb,
         page_title=page_title, meta_desc=meta_desc, alt_text=alt_text,
         tags_html=tags_html, related_html=related_html,
+        series_count=sum(1 for o in wallpapers
+                         if o.get("series") == w.get("series")),
         dl_alt_html=dl_alt_html, info_html=info_html,
         story_html=story_html,
         layout_class=(" wide" if w["width"] > w["height"]
