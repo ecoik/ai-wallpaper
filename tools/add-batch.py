@@ -1026,7 +1026,7 @@ h1{{font-family:var(--serif);font-weight:900;font-size:44px;line-height:1.25;let
 <body>
 {top_html}
 <main>
-<p class="kicker">更新日志</p>
+<p class="kicker">新图上线</p>
 <h1>更新日志</h1>
 <p class="lede">新图上线记录，最新在最上面。</p>
 {batches_html}
@@ -1054,22 +1054,49 @@ def build_changelog(data, dry_run=False):
     cover_file = (wallpapers[-1].get("small_file") or wallpapers[-1]["file"]) if wallpapers else "images/phone/small/wp-01-api.webp"
     parts = []
     ld_items = []
+    prev_n = None
     for n in sorted(batches, reverse=True):
+        # 缺号批次（替换/调整旧图、无新增）留一行说明，免得看着像漏了
+        if prev_n is not None:
+            for gap in range(prev_n - 1, n, -1):
+                parts.append(
+                    f'<section class="batch"><h2>第 {gap} 批 · 旧图替换</h2>'
+                    '<p class="meta">这一批是替换已有图片，没有新增，'
+                    '所以没有新标题。</p></section>')
+                ld_items.append(
+                    {"@type": "ListItem", "position": len(ld_items) + 1,
+                     "name": f"第 {gap} 批 · 旧图替换",
+                     "url": f"{base_url}/pages/changelog.html"})
+        prev_n = n
         items = batches[n]
         date = max(w.get("date") or "" for w in items)
-        sid = items[0].get("series")
-        sname = series_map.get(sid, {}).get("name", "")
+        # 跨系列批次（如补图）按张数列全部系列，不拿第一张的系列当整批标题
+        sids = []
+        for w in items:
+            if w.get("series") not in sids:
+                sids.append(w.get("series"))
+        sids.sort(key=lambda s: -sum(1 for w in items if w.get("series") == s))
+        names = [series_map.get(s, {}).get("name", "") for s in sids]
+        if len(sids) == 1:
+            title = names[0]
+            meta_series = f'<a href="series-{sids[0]}.html">{names[0]}</a>'
+        else:
+            title = "补图（" + " / ".join(names) + "）"
+            meta_series = "、".join(
+                f'<a href="series-{s}.html">{nm}</a> '
+                f'{sum(1 for w in items if w.get("series") == s)} 张'
+                for s, nm in zip(sids, names))
         lis = "".join(
             f'<li><a href="{w["id"]}.html">{w["title"]}</a></li>'
             for w in items)
         parts.append(
-            f'<section class="batch"><h2>第 {n} 批 · {sname}</h2>'
+            f'<section class="batch"><h2>第 {n} 批 · {title}</h2>'
             f'<p class="meta">{date} 上线 · {len(items)} 张 · 系列：'
-            f'<a href="series-{sid}.html">{sname}</a></p>'
+            f'{meta_series}</p>'
             f"<ul>{lis}</ul></section>")
         ld_items.append(
             {"@type": "ListItem", "position": len(ld_items) + 1,
-             "name": f"第 {n} 批 · {sname}",
+             "name": f"第 {n} 批 · {title}",
              "url": f"{base_url}/pages/changelog.html"})
     ld = {"@context": "https://schema.org", "@type": "CollectionPage",
           "name": f"更新日志 | {site_name}",
