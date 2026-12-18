@@ -74,6 +74,7 @@ for p in ["index.html", "404.html", "pages/terms.html", "pages/guide.html", "pag
     h = open(p).read()
     if "仅供个人" in h: errs.append(f"{p} 仍写仅供个人，与 CC BY 4.0 授权矛盾")
     if "CC BY 4.0" not in h: errs.append(f"{p} 页脚缺 CC BY 4.0 口径")
+    if "<div>©" in h: errs.append(f"{p} 页脚 © 又独占一行")
 if "Stable Diffusion XL + Real-ESRGAN 超分，或内置生图工具" in open("pages/terms.html").read():
     errs.append("条款页生成模型说明过期（全站已是 API 图）")
 for p in ["index.html", "pages/guide.html", "pages/terms.html", "pages/privacy.html"]:

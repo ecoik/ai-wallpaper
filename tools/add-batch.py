@@ -175,15 +175,14 @@ def top_html(current, site_name):
 def footer_html(site_name):
     """全站页脚（内页版）：左对齐，样式在 site.css。首页版在 index.html。"""
     year = (datetime.now(_TZ) if _TZ is not None else datetime.now()).year
-    return (f'<footer><div><b>{site_name}</b>　持续更新，每周上新 · '
-            '图片由 AI 生成 · CC BY 4.0，注明出处可免费使用</div>'
+    return (f'<footer><div><b>{site_name}</b>　持续更新 · '
+            f'图片由 AI 生成 · CC BY 4.0，注明出处可免费使用 · © {year} {site_name}</div>'
             '<nav><a href="guide.html">设为壁纸教程</a>'
             '<a href="about.html">关于我们</a>'
             '<a href="terms.html">使用条款</a>'
             '<a href="privacy.html">隐私政策</a>'
             '<a href="https://github.com/kofwj/ai-wallpaper/issues">联系我们</a>'
-            '<a href="changelog.html">更新日志</a></nav>'
-            f'<div>© {year} {site_name}</div></footer>')
+            '<a href="changelog.html">更新日志</a></nav></footer>')
 
 
 # 详情页模板：与首页同一套版式语言（左对齐顶栏、方按钮、无卡片），纯静态。
