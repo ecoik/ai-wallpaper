@@ -143,6 +143,11 @@ KIND_LABELS = {"phone": "手机", "desktop": "桌面", "tablet": "平板",
                "ultrawide": "超宽屏", "square": "方形"}
 KIND_SMALL_WIDTH = {"phone": 1080, "desktop": 1920, "tablet": 1440,
                     "ultrawide": 1920, "square": 1080}
+# 缩略图档（2026-12-18 加）：只供卡片/封面条/推荐位等小尺寸展示，
+# 手机与方形 480 宽、桌面/超宽 720 宽；点开大图与下载仍走原图/省流量版。
+KIND_THUMB_WIDTH = {"phone": 480, "desktop": 720, "tablet": 540,
+                    "ultrawide": 720, "square": 480}
+THUMB_QUALITY = 75
 KINDS = (None,) + tuple(KIND_LABELS)
 
 
@@ -154,7 +159,7 @@ def kind_of(rec):
 def kind_label(rec):
     return KIND_LABELS.get(kind_of(rec), kind_of(rec)) + "壁纸"
 SMALL_QUALITY = 78
-LICENSE_TEXT = "AI 生成 · 个人免费使用"
+LICENSE_TEXT = "CC BY 4.0 · 注明出处可免费使用"
 
 
 def top_html(current, site_name):
@@ -169,15 +174,16 @@ def top_html(current, site_name):
 
 def footer_html(site_name):
     """全站页脚（内页版）：左对齐，样式在 site.css。首页版在 index.html。"""
+    year = (datetime.now(_TZ) if _TZ is not None else datetime.now()).year
     return (f'<footer><div><b>{site_name}</b>　持续更新，每周上新 · '
-            '图片由 AI 生成，仅供个人壁纸使用</div>'
+            '图片由 AI 生成 · CC BY 4.0，注明出处可免费使用</div>'
             '<nav><a href="guide.html">设为壁纸教程</a>'
             '<a href="about.html">关于我们</a>'
             '<a href="terms.html">使用条款</a>'
             '<a href="privacy.html">隐私政策</a>'
             '<a href="https://github.com/kofwj/ai-wallpaper/issues">联系我们</a>'
             '<a href="changelog.html">更新日志</a></nav>'
-            f'<div>© 2026 {site_name}</div></footer>')
+            f'<div>© {year} {site_name}</div></footer>')
 
 
 # 详情页模板：与首页同一套版式语言（左对齐顶栏、方按钮、无卡片），纯静态。
@@ -254,7 +260,7 @@ button.copy:hover{{color:var(--seal);border-color:var(--seal)}}
 <main>
 <p class="crumb"><a href="../index.html">画廊</a><span>/</span><a href="series-{series_id}.html">{series_name}</a><span>/</span>{title}</p>
 <section class="detail{layout_class}">
-<figure class="pic"><img src="../{file}" alt="{alt_text}" style="aspect-ratio:{width} / {height}">
+<figure class="pic"><img src="../{display_file}" alt="{alt_text}" style="aspect-ratio:{width} / {height}" fetchpriority="high">
 <figcaption><span>{title}</span><span>{width}×{height}</span></figcaption></figure>
 <div class="info"><div class="info-head">
 <p class="kicker">第{series_no}辑 · <a href="series-{series_id}.html">{series_name}</a></p>
@@ -287,9 +293,9 @@ def load_data():
 
 
 def save_data(data):
-    """写回 wallpapers.json（中文不转义，缩进 2 格，末尾换行）。"""
+    """写回 wallpapers.json（中文不转义，缩进 1 格与现文件一致，末尾换行）。"""
     with open(JSON_PATH, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
+        json.dump(data, f, ensure_ascii=False, indent=1)
         f.write("\n")
 
 
@@ -327,6 +333,32 @@ def make_small(src_path, wid, kind=None):
     return (rel, small_width, nh, round(os.path.getsize(target) / 1024))
 
 
+def make_thumb(src_path, rel_file, kind=None):
+    """给一张图生成缩略图档（卡片展示用，手机/方形 480 宽、桌面 720 宽）。
+
+    src_path 一般传省流量版路径（已压缩过，缩到 480 宽足够清晰，
+    且比从 4K 原图缩小快得多）；rel_file 为原图站内相对路径，
+    缩略图落在 images/<kind>/thumb/<原图文件名>。
+    返回 (thumb_file, thumb_width, thumb_height, thumb_kb)。
+    """
+    kind = kind or "phone"
+    thumb_dir = os.path.join(SITE_ROOT, "images", kind, "thumb")
+    thumb_width = KIND_THUMB_WIDTH.get(kind, 480)
+    base = os.path.basename(rel_file)
+    rel = f"images/{kind}/thumb/{base}"
+    os.makedirs(thumb_dir, exist_ok=True)
+    target = os.path.join(thumb_dir, base)
+    with Image.open(src_path) as im:
+        w, h = im.size
+        if w <= thumb_width:
+            shutil.copyfile(src_path, target)
+            return (rel, w, h, round(os.path.getsize(target) / 1024))
+        nh = round(thumb_width * h / w)
+        im.convert("RGB").resize((thumb_width, nh), Image.LANCZOS).save(
+            target, "WEBP", quality=THUMB_QUALITY)
+    return (rel, thumb_width, nh, round(os.path.getsize(target) / 1024))
+
+
 def backfill_small_and_sizes(data):
     """方向 4/5 补齐：老记录缺小图/文件大小时生成并写回。返回补了的条数。"""
     n = 0
@@ -345,6 +377,23 @@ def backfill_small_and_sizes(data):
             if os.path.exists(sp):
                 w["small_file_size_kb"] = round(os.path.getsize(sp) / 1024)
                 n += 1
+        if not w.get("thumb_file") or not os.path.exists(
+                os.path.join(SITE_ROOT, w.get("thumb_file") or "")):
+            thumb_src = os.path.join(
+                SITE_ROOT, w.get("small_file") or w["file"])
+            thumb_file, tw, th, tkb = make_thumb(
+                thumb_src, w["file"], w.get("kind"))
+            w["thumb_file"], w["thumb_width"] = thumb_file, tw
+            w["thumb_height"], w["thumb_file_size_kb"] = th, tkb
+            n += 1
+    for e in data.get("extras", []):
+        if not e.get("thumb_file") or not os.path.exists(
+                os.path.join(SITE_ROOT, e.get("thumb_file") or "")):
+            thumb_file, tw, th, tkb = make_thumb(
+                os.path.join(SITE_ROOT, e["file"]), e["file"], "phone")
+            e["thumb_file"], e["thumb_width"] = thumb_file, tw
+            e["thumb_height"], e["thumb_file_size_kb"] = th, tkb
+            n += 1
     return n
 
 
@@ -508,7 +557,8 @@ def render_detail(w, prev_id, next_id, base_url, site_name, series_name,
     related_html = "".join(
         f'<a class="rel-card" href="{o["id"]}.html">'
         f'<img style="aspect-ratio:{o["width"]}/{o["height"]}" '
-        f'src="../{o["file"]}" alt="{o["title"]}" loading="lazy">'
+        f'src="../{o.get("thumb_file") or o.get("small_file") or o["file"]}" '
+        f'alt="{o["title"]}" loading="lazy">'
         f'<span>{o["title"]}</span></a>'
         for o in related)
     # kind 决定文案（手机/桌面/平板…），标签来自 KIND_LABELS 注册表。
@@ -526,7 +576,7 @@ def render_detail(w, prev_id, next_id, base_url, site_name, series_name,
         "name": w["title"],
         "description": w.get("caption") or "",
         "contentUrl": f"{base_url}/{w['file']}",
-        "thumbnailUrl": f"{base_url}/{w['file']}",
+        "thumbnailUrl": f"{base_url}/{w.get('thumb_file') or w['file']}",
         "width": w["width"],
         "height": w["height"],
         "author": {"@type": "Organization", "name": site_name},
@@ -591,7 +641,8 @@ def render_detail(w, prev_id, next_id, base_url, site_name, series_name,
     story_html = render_story_block(w.get("story"))
     return DETAIL_TEMPLATE.format(
         title=w["title"], caption=w["caption"], base_url=base_url,
-        id=w["id"], file=w["file"], width=w["width"], height=w["height"],
+        id=w["id"], file=w["file"], display_file=w.get("small_file") or w["file"],
+        width=w["width"], height=w["height"],
         category=w["category"], season=season, batch=w["batch"],
         prev=prev, next=next_, site_name=site_name,
         series_name=series_name or "", series_id=w.get("series",""),
@@ -706,7 +757,8 @@ def build_series_pages(data, dry_run=False):
         cards = "".join(
             f'<figure class="card"><a href="{w["id"]}.html">'
             f'<img style="aspect-ratio:{w["width"]}/{w["height"]}" '
-            f'src="../{w["file"]}" alt="{w["title"]}" loading="lazy"></a>'
+            f'src="../{w.get("thumb_file") or w.get("small_file") or w["file"]}" '
+            f'alt="{w["title"]}" loading="lazy"></a>'
             f'<figcaption><b>{w["title"]}</b>'
             f'<span>{w["width"]}×{w["height"]}</span>'
             f'</figcaption></figure>' for w in items)
@@ -750,7 +802,7 @@ def build_series_pages(data, dry_run=False):
         html = SERIES_TEMPLATE.format(
             series_id=s["id"], series_name=s.get("name", ""),
             series_desc=s.get("desc", ""), count=len(items),
-            latest_date=latest, cover_file=cover["file"],
+            latest_date=latest, cover_file=cover.get("small_file") or cover["file"],
             cover_title=cover["title"], cards_html=cards,
             series_story_html=series_story_html,
             base_url=base_url, site_name=site_name, json_ld=json_ld,
@@ -777,10 +829,10 @@ ABOUT_TEMPLATE = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>关于本站 | {site_name}</title>
-<meta name="description" content="{site_name}是一个持续更新的 AI 壁纸小站：极简东方水墨手机壁纸，AI 生成，免费下载，仅供个人使用。目前共 {total} 张壁纸，{series_count} 个系列。">
+<meta name="description" content="{site_name}是一个持续更新的 AI 壁纸小站：水墨、青花、剪纸、皮影等系列，手机、桌面与头像壁纸都有，AI 生成，CC BY 4.0 注明出处可免费使用。目前共 {total} 张壁纸，{series_count} 个系列。">
 <link rel="canonical" href="{base_url}/pages/about.html">
 <meta property="og:title" content="关于本站 · {site_name}">
-<meta property="og:description" content="持续更新的 AI 壁纸小站：极简东方水墨手机壁纸，AI 生成，免费下载，仅供个人使用。">
+<meta property="og:description" content="持续更新的 AI 壁纸小站：手机、桌面与头像壁纸，AI 生成，CC BY 4.0 注明出处可免费使用。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{base_url}/pages/about.html">
 <meta property="og:image" content="{base_url}/{cover_file}">
@@ -846,7 +898,7 @@ def build_about_page(data, dry_run=False):
     site_name = data.get("site", {}).get("name", "AI 壁纸库")
     total = len(wallpapers)
     latest = max((w.get("date") or "" for w in wallpapers), default="")
-    cover_file = wallpapers[-1]["file"] if wallpapers else "images/phone/wp-01.webp"
+    cover_file = (wallpapers[-1].get("small_file") or wallpapers[-1]["file"]) if wallpapers else "images/phone/small/wp-01-api.webp"
     rows = ""
     for s in data.get("series", []):
         n = sum(1 for w in wallpapers if w.get("series") == s["id"])
@@ -1000,7 +1052,7 @@ def build_changelog(data, dry_run=False):
     batches = {}
     for w in wallpapers:
         batches.setdefault(w.get("batch") or 0, []).append(w)
-    cover_file = wallpapers[-1]["file"] if wallpapers else "images/phone/wp-01.webp"
+    cover_file = (wallpapers[-1].get("small_file") or wallpapers[-1]["file"]) if wallpapers else "images/phone/small/wp-01-api.webp"
     parts = []
     ld_items = []
     for n in sorted(batches, reverse=True):
@@ -1109,7 +1161,7 @@ def inject_home_data(data):
         return
     keep = ("id", "title", "category", "series", "kind", "width", "height",
             "file", "small_file", "small_width", "small_height",
-            "small_file_size_kb", "tags", "date")
+            "small_file_size_kb", "thumb_file", "tags", "date")
     slim = {
         "site": data.get("site") or {},
         "series": data.get("series") or [],
@@ -1140,7 +1192,7 @@ def inject_home_data(data):
             items = [w for w in wallpapers
                      if w.get("series") == latest_series["id"]]
             cover = max(items, key=lambda w: (w.get("date") or "", w["id"]))
-            href = cover.get("small_file") or cover["file"]
+            href = cover.get("thumb_file") or cover.get("small_file") or cover["file"]
             link = (f'<link rel="preload" as="image" href="{href}" '
                     f'fetchpriority="high">')
         head, rest = html.split(ps, 1)
@@ -1388,6 +1440,8 @@ def add_batch(incoming, meta, dry_run=False):
             with Image.open(p["src"]) as im:
                 im.convert("RGB").save(p["target"], "WEBP", quality=WEBP_QUALITY)
         small_file, sw, sh, skb = make_small(p["target"], p["base"], p.get("kind"))
+        thumb_file, tw, th, tkb = make_thumb(
+            os.path.join(SITE_ROOT, small_file), p["file"], p.get("kind"))
         rec = {k: p[k] for k in
                ("id", "title", "category", "season", "batch",
                 "series", "date", "file", "width", "height",
@@ -1398,6 +1452,8 @@ def add_batch(incoming, meta, dry_run=False):
         rec["file_size_kb"] = round(os.path.getsize(p["target"]) / 1024)
         rec["small_file"], rec["small_width"] = small_file, sw
         rec["small_height"], rec["small_file_size_kb"] = sh, skb
+        rec["thumb_file"], rec["thumb_width"] = thumb_file, tw
+        rec["thumb_height"], rec["thumb_file_size_kb"] = th, tkb
         wallpapers.append(rec)
     wallpapers.sort(key=lambda w: int(w["id"].split("-")[1]))
     save_data(data)

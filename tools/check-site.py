@@ -52,8 +52,12 @@ if fd != len(W): errs.append(f"feed {fd} != {len(W)}")
 if sum(1 for w in W if "story" in w) != len(W): errs.append("有图缺故事")
 # 5) 文件存在
 for w in W:
-    for k in ("file", "small_file"):
-        if not os.path.exists(w[k]): errs.append(f"{w['id']} 缺文件 {w[k]}")
+    for k in ("file", "small_file", "thumb_file"):
+        if not w.get(k) or not os.path.exists(w[k]): errs.append(f"{w['id']} 缺文件 {w.get(k)}")
+    if w.get("thumb_width", 9999) > 720: errs.append(f"{w['id']} 缩略图过宽 {w.get('thumb_width')}")
+for e in d.get("extras", []):
+    if not e.get("thumb_file") or not os.path.exists(e["thumb_file"]):
+        errs.append(f"{e['id']} 缺缩略图 {e.get('thumb_file')}")
     if not os.path.exists(f"pages/{w['id']}.html"): errs.append(f"{w['id']} 缺详情页")
 for f in ["googlef4aa49b902f6ff0d.html", "robots.txt", "favicon.svg", "fonts/fonts.css"]:
     if not os.path.exists(f): errs.append(f"缺 {f}")
@@ -63,6 +67,16 @@ for w in W:
         errs.append(f"{w['id']} 模型是 GPT Image 但 gen 残留 SDXL: {w['gen']}")
     if (w.get("gen") or "") == "api":
         errs.append(f"{w['id']} gen 是占位词 api")
+# 5c) 页脚授权口径与条款模型说明不得过期（2026-12-18：页脚曾与 CC BY 矛盾）
+for p in ["index.html", "404.html", "pages/terms.html", "pages/guide.html", "pages/privacy.html"]:
+    h = open(p).read()
+    if "仅供个人" in h: errs.append(f"{p} 仍写仅供个人，与 CC BY 4.0 授权矛盾")
+    if "CC BY 4.0" not in h: errs.append(f"{p} 页脚缺 CC BY 4.0 口径")
+if "Stable Diffusion XL + Real-ESRGAN 超分，或内置生图工具" in open("pages/terms.html").read():
+    errs.append("条款页生成模型说明过期（全站已是 API 图）")
+for p in ["index.html", "pages/guide.html", "pages/terms.html", "pages/privacy.html"]:
+    for m in re.finditer(r'property="og:image" content="https://images\.anemy\.org/([^"]+)"', open(p).read()):
+        if not os.path.exists(m.group(1)): errs.append(f"{p} og:image 指向不存在文件 {m.group(1)}")
 # 6) 重复标题/id/文件、坏链、JSON-LD、alt
 import collections, glob as _g
 for k in ("id", "title", "file"):
