@@ -637,18 +637,18 @@ SERIES_TEMPLATE = """<!doctype html>
 <link rel="stylesheet" href="/assets/site.css?v=4">
 <style>
 main{{max-width:1180px;margin:0 auto;padding:0 28px}}
-.shead{{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:52px;padding:38px 0 34px;align-items:start}}
-.shead.square{{grid-template-columns:minmax(0,1fr) 340px}}
-.shead.wide{{grid-template-columns:minmax(0,1fr) 460px}}
+.shead{{display:grid;grid-template-columns:minmax(0,600px) 320px;gap:64px;padding:42px 0 38px;align-items:center;justify-content:space-between}}
+.shead.square{{grid-template-columns:minmax(0,580px) 380px}}
+.shead.wide{{grid-template-columns:minmax(0,520px) 540px}}
 h1{{font-family:var(--serif);font-weight:900;font-size:52px;line-height:1.25;letter-spacing:.04em;margin:10px 0 0}}
-.desc{{margin:16px 0 0;font-size:16.5px;color:var(--ink-soft);max-width:30em}}
-.facts{{margin:24px 0 0;display:flex;gap:34px;flex-wrap:wrap}}
+.desc{{margin:18px 0 0;font-size:17px;line-height:1.9;color:var(--ink-soft);max-width:34em}}
+.facts{{margin:28px 0 0;padding:18px 0;display:flex;gap:44px;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}}
 .facts div b{{display:block;font-family:var(--serif);font-weight:900;font-size:24px;line-height:1.2;white-space:nowrap}}
 .facts div span{{font-size:12.5px;color:var(--soft)}}
-.series-story{{margin-top:32px;padding-top:22px;border-top:1px solid var(--line);max-width:34em}}
+.series-story{{margin-top:26px}}
 .series-story h2{{font-family:var(--serif);font-weight:900;font-size:19px;margin:0 0 10px}}
 .series-story p{{margin:0 0 10px;color:var(--ink-soft)}}
-.cover{{margin:0}} .cover img{{width:100%;height:auto;display:block;border-radius:3px}}
+.cover{{margin:0}} .cover img{{width:100%;height:auto;display:block;border-radius:6px;box-shadow:0 18px 44px rgba(31,35,39,.16)}}
 .cover figcaption{{margin-top:9px;font-size:13px;color:var(--soft);display:flex;justify-content:space-between;gap:12px}}
 .wallhead{{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:2px solid var(--ink);padding-top:20px}}
 .wallhead h2{{font-family:var(--serif);font-weight:900;font-size:22px;margin:0}}
@@ -732,16 +732,16 @@ def build_series_pages(data, dry_run=False):
             },
         }
         json_ld = json.dumps(series_ld, ensure_ascii=False)
-        # “辑首故事”区：取该系列有 story 的第一张图（按编号顺序）；
-        # 没有 story 的系列不显示该区。
-        story_w = next((w for w in items if w.get("story")), None)
+        # “封面故事”区：取封面图自己的 story，与右侧封面图对齐；
+        # 封面没有 story 时才退回系列内第一张有 story 的图。
+        story_w = cover if cover.get("story") else next((w for w in items if w.get("story")), None)
         if story_w is not None:
             story_paras = "".join(
                 f'<p>{xml_escape(p.strip())}</p>'
                 for p in str(story_w["story"]).split("\n\n") if p.strip())
             series_story_html = (
                 '<section class="series-story">'
-                f"<h2>辑首故事 · {story_w['title']}</h2>"
+                f"<h2>封面故事 · {story_w['title']}</h2>"
                 f"{story_paras}"
                 f'<p><a class="alt" href="{story_w["id"]}.html">查看这张壁纸</a></p>'
                 "</section>")
