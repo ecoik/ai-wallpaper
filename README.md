@@ -6,7 +6,7 @@
 
 Pure static site. No server, no build step, hosted on Cloudflare Pages.
 
-![Static site](https://img.shields.io/badge/site-static_HTML-144a8a) ![Cloudflare Pages](https://img.shields.io/badge/hosting-Cloudflare_Pages-f38020) ![PWA](https://img.shields.io/badge/PWA-installable-5a0fc8)
+[![License: MIT](https://img.shields.io/badge/license-MIT-144a8a)](LICENSE) ![Static site](https://img.shields.io/badge/site-static_HTML-144a8a) ![Cloudflare Pages](https://img.shields.io/badge/hosting-Cloudflare_Pages-f38020) ![PWA](https://img.shields.io/badge/PWA-installable-5a0fc8)
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
@@ -97,4 +97,4 @@ Open an [issue](https://github.com/ecoik/ai-wallpaper/issues) or write to hello@
 
 ## License
 
-No license file yet. Download wallpapers from the site for personal use; ask before commercial use or redistribution.
+[MIT](LICENSE) for the code. The wallpaper images are not covered by the MIT license: download them from the site for personal use, and ask before commercial use or redistribution.
