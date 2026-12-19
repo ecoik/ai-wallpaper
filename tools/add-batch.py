@@ -181,7 +181,7 @@ def footer_html(site_name):
             '<a href="about.html">关于我们</a>'
             '<a href="terms.html">使用条款</a>'
             '<a href="privacy.html">隐私政策</a>'
-            '<a href="https://github.com/kofwj/ai-wallpaper/issues">联系我们</a>'
+            '<a href="https://github.com/ecoik/ai-wallpaper/issues">联系我们</a>'
             '<a href="changelog.html">更新日志</a></nav></footer>')
 
 
