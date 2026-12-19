@@ -6,7 +6,7 @@
 
 纯静态站，没有服务器、不用构建，托管在 Cloudflare Pages。
 
-![Static site](https://img.shields.io/badge/site-static_HTML-144a8a) ![Cloudflare Pages](https://img.shields.io/badge/hosting-Cloudflare_Pages-f38020) ![PWA](https://img.shields.io/badge/PWA-installable-5a0fc8)
+[![License: MIT](https://img.shields.io/badge/license-MIT-144a8a)](LICENSE) ![Static site](https://img.shields.io/badge/site-static_HTML-144a8a) ![Cloudflare Pages](https://img.shields.io/badge/hosting-Cloudflare_Pages-f38020) ![PWA](https://img.shields.io/badge/PWA-installable-5a0fc8)
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
@@ -97,4 +97,4 @@ flowchart LR
 
 ## 协议
 
-暂未放许可证文件。壁纸可从站点下载自用，商用或再分发前先问。
+代码 [MIT](LICENSE)。壁纸图片不在 MIT 范围内：可从站点下载自用，商用或再分发前先问。
