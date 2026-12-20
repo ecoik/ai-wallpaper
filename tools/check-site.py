@@ -109,6 +109,20 @@ try:
             errs.append(f"字体子集缺字 {_f}: {len(_miss)} 个（{''.join(_miss[:20])}…），跑 tools/subset-fonts.py 补字")
 except ImportError:
     errs.append("fontTools 未装，无法核字体子集字形覆盖")
+# 8) 图片色彩完整性：超分偶发通道损坏（整图泛红、G/B 近零），入库前必须拦
+try:
+    from PIL import Image as _Im
+    for w in W:
+        _p = w.get("thumb_file") or w["file"]
+        if not os.path.exists(_p):
+            continue
+        _im = _Im.open(_p).convert("RGB").resize((40, 40))
+        _px = list(_im.getdata())
+        _avg = [sum(c[i] for c in _px) / len(_px) for i in range(3)]
+        if max(_avg) > 200 and sorted(_avg)[1] < 25:
+            errs.append(f"{w['id']} {w['title']} 疑似通道损坏（平均色 {_avg}），重跑超分")
+except ImportError:
+    errs.append("PIL 未装，无法核图片色彩完整性")
 if errs:
     print("自检未过 %d 项:" % len(errs)); [print(" -", e) for e in errs]; sys.exit(1)
 print(f"自检通过：{len(W)} 张 / {len(S)} 系列 / 分类 {len(cats)} 个 / sitemap {sm} / feed {fd}")
