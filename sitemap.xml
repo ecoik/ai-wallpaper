@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://images.anemy.org/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://images.anemy.org/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://images.anemy.org/pages/series-s01.html</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/wp-20-api.webp</image:loc><image:title>山水之间</image:title></image:image></url>
   <url><loc>https://images.anemy.org/pages/series-s02.html</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/wp-40-api.webp</image:loc><image:title>四季</image:title></image:image></url>
   <url><loc>https://images.anemy.org/pages/series-s03.html</loc><lastmod>2026-12-18</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/qinghua-lantern-vase-api.webp</image:loc><image:title>青花</image:title></image:image></url>
@@ -28,11 +28,12 @@
   <url><loc>https://images.anemy.org/pages/series-s24.html</loc><lastmod>2026-12-13</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/yangyear-20-api.webp</image:loc><image:title>丁未羊年</image:title></image:image></url>
   <url><loc>https://images.anemy.org/pages/series-s25.html</loc><lastmod>2026-12-13</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/xingsu-20-v2-api.webp</image:loc><image:title>深色星宿</image:title></image:image></url>
   <url><loc>https://images.anemy.org/pages/series-s26.html</loc><lastmod>2026-12-18</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/umbrella-shop.webp</image:loc><image:title>暖窗小店</image:title></image:image></url>
-  <url><loc>https://images.anemy.org/pages/guide.html</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://images.anemy.org/pages/about.html</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://images.anemy.org/pages/terms.html</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://images.anemy.org/pages/privacy.html</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://images.anemy.org/pages/changelog.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://images.anemy.org/pages/series-s27.html</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/dongzhi-yangroutang.webp</image:loc><image:title>岁末长夜</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/guide.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://images.anemy.org/pages/about.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://images.anemy.org/pages/terms.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://images.anemy.org/pages/privacy.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://images.anemy.org/pages/changelog.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://images.anemy.org/pages/wp-01.html</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/wp-01-api.webp</image:loc><image:title>晨雾青山孤松</image:title></image:image></url>
   <url><loc>https://images.anemy.org/pages/wp-02.html</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/wp-02-api.webp</image:loc><image:title>雪后山峦</image:title></image:image></url>
   <url><loc>https://images.anemy.org/pages/wp-03.html</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/wp-03-api.webp</image:loc><image:title>秋日红枫溪流</image:title></image:image></url>
@@ -522,4 +523,8 @@
   <url><loc>https://images.anemy.org/pages/wp-487.html</loc><lastmod>2026-12-18</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/teahouse.webp</image:loc><image:title>茶馆听雪</image:title></image:image></url>
   <url><loc>https://images.anemy.org/pages/wp-488.html</loc><lastmod>2026-12-18</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/toy-shop.webp</image:loc><image:title>玩具店</image:title></image:image></url>
   <url><loc>https://images.anemy.org/pages/wp-489.html</loc><lastmod>2026-12-18</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/umbrella-shop.webp</image:loc><image:title>雨伞铺</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-490.html</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/dongzhi-jiaozi.webp</image:loc><image:title>北方冬至，饺子排排坐</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-491.html</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/dongzhi-meihua.webp</image:loc><image:title>一阳来复，梅枝先醒</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-492.html</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/dongzhi-tangyuan.webp</image:loc><image:title>冬至汤圆，热气先到</image:title></image:image></url>
+  <url><loc>https://images.anemy.org/pages/wp-493.html</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://images.anemy.org/images/phone/dongzhi-yangroutang.webp</image:loc><image:title>长夜围炉，羊肉汤</image:title></image:image></url>
 </urlset>
